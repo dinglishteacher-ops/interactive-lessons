@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fronting: Director's Cut | dinglish</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#17110F; --bg-2:#241A16; --panel:#2E221D; --ink:#F7EFE6; --muted:#C9B8A8;
+  --gold:#F2C14E; --gold-ink:#2B1E00; --red:#B3261E; --line:rgba(255,240,220,.14);
+  --card:#FFFBF4; --card-ink:#211A16; --card-muted:#6B5E54;
+  --c1:#F2C14E; --c2:#F78154; --c3:#7FC8A9; --c4:#5BC0EB; --c5:#B79CED; --c6:#F49AC2; --c7:#B5D99C; --c8:#FF6B5B;
+  --p1:#5BC0EB; --p2:#F49AC2;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",Roboto,Arial,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#17110F; } }
+:root[data-theme="dark"]{ --bg:#17110F; }
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.5 var(--body);overflow-x:hidden;
+  background:radial-gradient(ellipse 60% 40% at 50% 0%, rgba(242,193,78,.22), transparent 70%), var(--bg);}
+/* curtains */
+.curtain{position:fixed;top:0;bottom:0;width:70px;pointer-events:none;z-index:0;
+  background:repeating-linear-gradient(90deg,#5E0F0B 0 14px,#8E1B14 14px 26px,#6E130E 26px 36px);
+  box-shadow:inset 0 0 40px rgba(0,0,0,.6)}
+.curtain.l{left:0;border-radius:0 0 60px 0}
+.curtain.r{right:0;border-radius:0 0 0 60px}
+@media (max-width:1300px){.curtain{display:none}}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:22px 16px 40px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.05}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* header */
+.top{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center}
+.title{text-align:center}
+.title small{letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700;font-size:.78rem}
+.title h1{font-size:clamp(2rem,5.6vw,3.8rem);font-weight:800;letter-spacing:-.02em;margin-top:4px}
+.title h1 span{color:var(--gold)}
+.title p{margin:6px 0 0;color:var(--muted);font-style:italic}
+.player{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:12px 14px;display:grid;gap:6px;max-width:260px}
+.player.p2{justify-self:end}
+.player .row{display:flex;align-items:center;gap:8px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.p1 .dot{background:var(--p1)} .p2 .dot{background:var(--p2)}
+.player input{font:700 1.05rem var(--display);color:var(--ink);background:transparent;border:0;border-bottom:1.5px dashed var(--line);width:100%;padding:2px 0}
+.score{font:800 2.4rem var(--display);color:var(--gold);line-height:1}
+.adj{display:flex;gap:6px;flex-wrap:wrap}
+.adj button{background:rgba(255,255,255,.08);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.85rem}
+@media (max-width:760px){
+  .top{grid-template-columns:1fr 1fr}
+  .title{grid-column:1/-1;order:-1}
+  .player{max-width:none}
+}
+
+.tools{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
+.chip{background:rgba(255,255,255,.08);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.92rem}
+details.how{max-width:780px;margin:0 auto 14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 16px}
+details.how summary{cursor:pointer;font-weight:700;color:var(--gold)}
+details.how ul{margin:8px 0 4px;padding-left:20px;color:var(--muted)}
+details.how li{margin:4px 0}
+
+/* board */
+.board-scroll{overflow-x:auto;padding:6px 2px 12px}
+.board{display:grid;grid-template-columns:repeat(8,minmax(118px,1fr));gap:10px;min-width:1000px}
+.col{display:grid;gap:10px;grid-template-rows:96px repeat(3,100px)}
+.cat{border-radius:14px;padding:10px 6px;text-align:center;color:var(--card-ink);font:800 .98rem/1.15 var(--display);display:grid;place-items:center;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.cat em{display:block;font:400 1.5rem/1 var(--body);font-style:normal;margin-bottom:5px}
+.cat.speak{outline:3px dashed rgba(255,255,255,.75);outline-offset:-7px}
+/* film-frame tiles */
+.tile{position:relative;border-radius:10px;border:0;color:var(--gold);font:800 1.9rem var(--display);display:grid;place-items:center;
+  background:
+    radial-gradient(circle at 50% 50%, var(--bg) 3.5px, transparent 4px) 0 4px/16px 12px repeat-x,
+    radial-gradient(circle at 50% 50%, var(--bg) 3.5px, transparent 4px) 0 calc(100% - 4px)/16px 12px repeat-x,
+    linear-gradient(#0E0A09,#0E0A09) 0 0/100% 18px no-repeat,
+    linear-gradient(#0E0A09,#0E0A09) 0 100%/100% 18px no-repeat,
+    linear-gradient(180deg,#3A2B24,#2A1F1A);
+  box-shadow:0 0 0 2px var(--line) inset;transition:transform .15s, box-shadow .15s}
+.tile:hover:not(:disabled){transform:translateY(-3px) rotate(-1deg);box-shadow:0 0 0 2px var(--gold) inset, 0 8px 20px rgba(0,0,0,.4)}
+.tile:disabled{cursor:default;color:transparent;filter:saturate(.3) brightness(.7)}
+.tile .won{position:absolute;inset:18px 4px;display:none;place-items:center;font:700 .82rem var(--body);color:var(--muted);text-align:center}
+.tile:disabled .won{display:grid}
+.tile .won b{display:block;font:800 1.15rem var(--display)}
+.tile.w1 .won b{color:var(--p1)} .tile.w2 .won b{color:var(--p2)} .tile.wb .won b{color:var(--gold)}
+.progress{text-align:center;color:var(--muted);font-size:.9rem;margin-top:6px}
+
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(10,6,5,.78);display:none;place-items:center;padding:16px;z-index:10;backdrop-filter:blur(3px)}
+.overlay.open{display:grid}
+.card{width:min(660px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--card);color:var(--card-ink);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:clap .4s cubic-bezier(.2,1.4,.4,1)}
+@keyframes clap{from{transform:translateY(30px) scale(.85);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.card{animation:none}.tile{transition:none}}
+.clapper{height:26px;border-radius:22px 22px 0 0;background:repeating-linear-gradient(135deg,#1A1311 0 22px,#FFFBF4 22px 44px)}
+.card-head{padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.card-head h2{font-size:1.4rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
+.pts{background:var(--card-ink);color:var(--gold);font:800 1.05rem var(--display);border-radius:999px;padding:4px 14px;white-space:nowrap}
+.close{background:rgba(0,0,0,.12);color:var(--card-ink);border:0;width:38px;height:38px;border-radius:50%;font-size:1.15rem;font-weight:800;flex:none}
+.card-body{padding:16px 24px 22px}
+.double{display:none;background:var(--gold);color:var(--gold-ink);font:800 1.05rem var(--display);text-align:center;border-radius:12px;padding:8px;margin-bottom:12px;letter-spacing:.04em}
+.card.is-double .double{display:block}
+.rubric{color:var(--card-muted);margin:0 0 10px;font-size:1rem}
+.emoji{font-size:clamp(2.8rem,9vw,4.2rem);text-align:center;letter-spacing:.12em;margin:2px 0 4px}
+.prompt{font:800 clamp(1.35rem,3.8vw,1.95rem)/1.25 var(--display);text-align:center;margin:8px 0 4px}
+.prompt b{background:linear-gradient(transparent 60%, rgba(242,193,78,.6) 60%)}
+.timerbar{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 6px;flex-wrap:wrap}
+.tbtn{background:#F1EAE0;color:var(--card-ink);border:0;border-radius:999px;padding:6px 14px;font-weight:700}
+.clock{font:800 1.8rem var(--display);min-width:3ch;text-align:center}
+.clock.low{color:#C2255C}
+.btnrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.reveal{background:transparent;border:2px dashed #D6CABC;color:var(--card-muted);border-radius:12px;padding:8px 16px;font-weight:700}
+.reveal.mic{border-color:#E4572E;color:#B23A17}
+.answer,.bonus{display:none;border-radius:10px;padding:10px 14px;margin-top:10px;font-size:1rem}
+.answer{background:#F1F7EF;border-left:5px solid #7FC8A9}
+.bonus{background:#FFF1EA;border-left:5px solid #F78154}
+.answer.on,.bonus.on{display:block}
+.answer b,.bonus > b{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--card-muted);margin-bottom:4px}
+.bonus .bq{font-weight:700;font-size:1.05rem}
+.bonus .bbtns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.bonus .bbtns button{border:0;border-radius:999px;padding:6px 14px;font:800 .92rem var(--display);color:var(--card-ink)}
+.bonus .bbtns button:disabled{opacity:.45;cursor:default}
+.award{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.award button{border:0;border-radius:14px;padding:12px 10px;font:800 1rem var(--display);color:var(--card-ink)}
+.a1{background:var(--p1)} .a2{background:var(--p2)} .ab{background:var(--gold)} .a0{background:#E8E1D8}
+footer{margin-top:28px;display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;flex-wrap:wrap;gap:8px}
+footer b{font-family:var(--display);color:var(--gold);font-size:1.1rem}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+</head>
+<body>
+<div class="curtain l" aria-hidden="true"></div><div class="curtain r" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header class="top">
+    <div class="player p1">
+      <div class="row"><span class="dot"></span><input id="n1" value="Player 1" aria-label="Player 1 name"></div>
+      <div class="score" id="s1" aria-live="polite">0</div>
+      <div class="adj"><button data-p="1" data-d="-50">−50</button><button data-p="1" data-d="50">+50</button></div>
+    </div>
+    <div class="title">
+      <small>dinglish · B2+/C1</small>
+      <h1>Fronting: <span>Director's Cut</span></h1>
+      <p>Lights, camera… fronting!</p>
+    </div>
+    <div class="player p2">
+      <div class="row"><span class="dot"></span><input id="n2" value="Player 2" aria-label="Player 2 name"></div>
+      <div class="score" id="s2" aria-live="polite">0</div>
+      <div class="adj"><button data-p="2" data-d="-50">−50</button><button data-p="2" data-d="50">+50</button></div>
+    </div>
+  </header>
+
+  <div class="tools">
+    <button class="chip" id="finish">🏆 Finish game</button>
+    <button class="chip" id="reset">↺ New game</button>
+  </div>
+
+  <details class="how">
+    <summary>How to play</summary>
+    <ul>
+      <li>Take turns choosing a film frame. The bigger the number, the harder the scene.</li>
+      <li>Answer out loud. The teacher decides who gets the points.</li>
+      <li>Every card has a <b>🎤 Speaking bonus</b>: answer a personal question with the same structure and win <b>+50</b> extra.</li>
+      <li>Two frames are secret <b>Director's Choice</b> cards worth double points!</li>
+      <li>The <b>Action!</b> column is pure speaking: narrate the scene for 45–60 seconds.</li>
+    </ul>
+  </details>
+
+  <div class="board-scroll"><div class="board" id="board"></div></div>
+  <p class="progress" id="progress"></p>
+
+  <footer><b>dinglish</b><span>Fronting: Director's Cut</span></footer>
+</div>
+
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="card" id="card" role="dialog" aria-modal="true" aria-labelledby="cardTitle">
+    <div class="clapper" aria-hidden="true"></div>
+    <div class="card-head" id="cardHead">
+      <h2 id="cardTitle"></h2>
+      <div style="display:flex;gap:10px;align-items:center"><span class="pts" id="cardPts"></span><button class="close" id="closeBtn" aria-label="Close">✕</button></div>
+    </div>
+    <div class="card-body">
+      <div class="double">🎬 DIRECTOR'S CHOICE · DOUBLE POINTS</div>
+      <p class="rubric" id="cardRubric"></p>
+      <div class="emoji" id="cardEmoji"></div>
+      <div class="prompt" id="cardPrompt"></div>
+      <div class="timerbar" id="timerbar">
+        <button class="tbtn" data-t="30">⏱ 30 s</button>
+        <span class="clock" id="clock" aria-live="polite">–</span>
+        <button class="tbtn" data-t="60">⏱ 60 s</button>
+      </div>
+      <div class="btnrow" id="btnrow">
+        <button class="reveal" id="revealBtn">Show a possible answer</button>
+        <button class="reveal mic" id="bonusBtn">🎤 Speaking bonus</button>
+      </div>
+      <div class="answer" id="answer"><b>Possible answer</b><span id="answerText"></span></div>
+      <div class="bonus" id="bonus"><b>🎤 Speaking bonus · +50</b><div class="bq" id="bonusText"></div><div class="bbtns" id="bonusBtns"></div></div>
+      <div class="award" id="award"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mark = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+
+const CATS = [
+  { name:'So / Such', icon:'🎭', color:'var(--c1)',
+    rubric:'Rewrite the sentence, starting with the word in brackets.',
+    cards:[
+      { p:'The soup was so hot that I burnt my tongue. (So)', a:'So hot was the soup that I burnt my tongue.',
+        b:'Tell us about a time you were so tired, hungry or scared that you did something silly. Start with So…' },
+      { p:'The queue was so long that we gave up and went home. (Such)', a:'Such was the queue that we gave up and went home. / So long was the queue that…',
+        b:'Describe the worst queue or traffic jam you\'ve ever been in. Use: Such was… that…' },
+      { p:'She sang so beautifully that the whole audience cried. (So)', a:'So beautifully did she sing that the whole audience cried.',
+        b:'Talk about a concert, film or performance that really impressed you. Use: So + adverb + did…' }
+    ]},
+  { name:'Time & Manner', icon:'⏰', color:'var(--c2)',
+    rubric:'Move the part in bold to the start. Then add one more sentence to continue the story.',
+    cards:[
+      { p:'The phone rang **at three in the morning**.', a:'At three in the morning, the phone rang. It was my grandma, asking for a cake recipe.',
+        b:'Tell a three-sentence story that starts with: "At three in the morning,…"' },
+      { p:'He picked up the letter **with shaking hands**.', a:'With shaking hands, he picked up the letter. Inside was a photo he had never seen before.',
+        b:'How do you open presents or important emails? Start with: Slowly, / Nervously, / Without thinking,…' },
+      { p:'Nobody had heard from her **since that strange night in Paris**.', a:'Since that strange night in Paris, nobody had heard from her. Then, one morning, a postcard arrived.',
+        b:'Talk about a moment that changed your life. Start with: "Since that day,…"' }
+    ]},
+  { name:'Here comes…', icon:'🚪', color:'var(--c3)',
+    rubric:'Start with the place or direction. Watch out for pronouns!',
+    cards:[
+      { p:'The bus comes here!', a:'Here comes the bus!',
+        b:'Look out of your window. What\'s happening? Use: Here comes… / There goes…' },
+      { p:'A tiny old woman sat in the corner.', a:'In the corner sat a tiny old woman.',
+        b:'Describe your favourite café or room like a film scene: In the corner sits… / On the wall hangs…' },
+      { p:'They ran out of the burning building.', a:'Out of the burning building they ran. (They is a pronoun, so there\'s no inversion!)',
+        b:'Describe the funniest or most dramatic entrance you\'ve ever seen. Start with: Into the room…' }
+    ]},
+  { name:'Contrast', icon:'⚖️', color:'var(--c4)',
+    rubric:'Rewrite the sentence so the contrast comes first.',
+    cards:[
+      { p:'I like summer, but I don\'t like the heat.', a:'Summer I like; the heat I don\'t.',
+        b:'Name two things you love and one you can\'t stand: "… I love; … I can\'t stand."' },
+      { p:'The hotel was terrible. The food was even worse.', a:'The hotel was terrible. Even worse was the food.',
+        b:'Tell us about a trip or holiday that went wrong. Finish with: "Even worse was…"' },
+      { p:'Talent is important in sport. Hard work is more important.', a:'Talent is important in sport. More important is hard work.',
+        b:'What matters more in a job: money or the people? Use: "More important is…"' }
+    ]},
+  { name:'As / Though', icon:'🌗', color:'var(--c5)',
+    rubric:'Rewrite the sentence without "although".',
+    cards:[
+      { p:'Although it was late, we kept talking.', a:'Late as / though it was, we kept talking.',
+        b:'Talk about something you did even though it was really difficult. Start with: "Hard as it was,…"' },
+      { p:'Although I love my sister, she drives me crazy. (Much as…)', a:'Much as I love my sister, she drives me crazy.',
+        b:'"Much as I love…, …": tell us about a person or thing you love but sometimes find annoying.' },
+      { p:'Although I tried, I couldn\'t fall asleep. (Try as…)', a:'Try as I might, I couldn\'t fall asleep.',
+        b:'"Strange as it may seem, I…": share a surprising fact about yourself.' }
+    ]},
+  { name:'…and win he did!', icon:'🏁', color:'var(--c6)',
+    rubric:'Finish the story with a fronted verb phrase.',
+    cards:[
+      { p:'She promised she would call me…', a:'…and call me she did!',
+        b:'Tell us about a promise you made and kept. End with: "…and ___ I did!"' },
+      { p:'Everyone said he\'d never finish the marathon, but he was determined…', a:'…and finish it he did!',
+        b:'Talk about someone you know who achieved something everyone doubted.' },
+      { p:'Make up a two-sentence story that ends with a fronted verb phrase.', a:'My grandma decided to learn to swim at seventy. And learn she did!',
+        b:'Make a plan for next year: "I\'ve decided to… and ___ I will!"' }
+    ]},
+  { name:'Spot the Mistake', icon:'🔍', color:'var(--c7)',
+    rubric:'Find and correct the mistake. Explain why it\'s wrong.',
+    cards:[
+      { p:'Here comes he!', a:'Here he comes! (With a pronoun, there\'s no inversion.)',
+        b:'Describe your morning routine using Here I go / Off I go / Out I go.' },
+      { p:'Down did the snow come.', a:'Down came the snow. (We don\'t use do / did after place and direction.)',
+        b:'Describe today\'s weather like a film narrator: Down came… / Out came…' },
+      { p:'Young as is she, she speaks four languages.', a:'Young as she is, she speaks four languages. (Normal word order after as / though.)',
+        b:'Describe a talented person you know: "Young / Busy / Shy as he / she is,…"' }
+    ]},
+  { name:'Action!', icon:'🎬', color:'var(--c8)', speak:true,
+    rubric:'Narrate this scene for 45–60 seconds, like the opening of a film. Use at least THREE different structures: So / Such, a fronted time or manner phrase, place + inversion, as / though.',
+    cards:[
+      { e:'🏰🌙🦉', p:'An old castle at night.', a:'At midnight, the castle was silent. On the highest tower sat an old owl. Slowly, the heavy gate began to open. So cold was the wind that…',
+        b:'Partner: sum up the scene in ONE sentence that starts with a place.' },
+      { e:'🏟️⚽⏱️', p:'The last minute of a football final.', a:'With one minute left, the stadium held its breath. Down the wing ran the young striker. So loud was the crowd that… Tired as he was, he shot, and score he did!',
+        b:'Partner: give the commentator\'s final line, ending with "…and ___ he / she did!"' },
+      { e:'🍝💔🌧️', p:'A first date where everything goes wrong.', a:'At exactly seven, he arrived, soaking wet. Into the restaurant walked his ex. So nervous was he that he spilt the pasta. Much as she liked him, she…',
+        b:'Swap roles: tell the same story from the other person\'s point of view.' }
+    ]}
+];
+const POINTS = [100, 200, 300];
+const BONUS = 50;
+
+/* ---------- state ---------- */
+const KEY = 'dinglish-fronting-directors-cut';
+let state = load() || fresh();
+function fresh(){
+  const pool = []; CATS.forEach((c, ci) => [1, 2].forEach(ri => pool.push(ci + '-' + ri)));
+  const doubles = [];
+  while (doubles.length < 2){ const k = pool[Math.floor(Math.random() * pool.length)]; if (!doubles.includes(k)) doubles.push(k); }
+  return { s1:0, s2:0, n1:'Player 1', n2:'Player 2', used:{}, doubles };
+}
+function load(){ try { return JSON.parse(localStorage.getItem(KEY)); } catch(e){ return null; } }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+
+/* ---------- board ---------- */
+function render(){
+  const b = $('#board'); b.innerHTML = '';
+  CATS.forEach((c, ci) => {
+    const col = document.createElement('div'); col.className = 'col';
+    col.innerHTML = `<div class="cat${c.speak ? ' speak' : ''}" style="background:${c.color}"><div><em aria-hidden="true">${c.icon}</em>${esc(c.name)}</div></div>`;
+    POINTS.forEach((pt, ri) => {
+      const k = ci + '-' + ri, used = state.used[k];
+      const t = document.createElement('button');
+      t.className = 'tile' + (used ? ' w' + used.w : '');
+      t.innerHTML = `${pt}<span class="won">${used ? `<span><b>${used.w === '0' ? '—' : esc(used.label)}</b>${used.w !== '0' ? '+' + used.pts : 'no points'}</span>` : ''}</span>`;
+      t.setAttribute('aria-label', `${c.name}, ${pt} points${used ? ', already played' : ''}`);
+      if (used) t.disabled = true; else t.addEventListener('click', () => openCard(ci, ri));
+      col.appendChild(t);
+    });
+    b.appendChild(col);
+  });
+  $('#s1').textContent = state.s1; $('#s2').textContent = state.s2;
+  $('#n1').value = state.n1; $('#n2').value = state.n2;
+  const n = Object.keys(state.used).length, total = CATS.length * POINTS.length;
+  $('#progress').textContent = n < total ? `${total - n} scenes left` : 'That\'s a wrap! Click “Finish game” to see the winner.';
+}
+
+/* ---------- card ---------- */
+let timer = null, current = null;
+function openCard(ci, ri){
+  const c = CATS[ci], d = c.cards[ri], k = ci + '-' + ri;
+  const isDouble = state.doubles.includes(k), pts = POINTS[ri] * (isDouble ? 2 : 1);
+  current = { k, pts };
+  const card = $('#card'); card.classList.toggle('is-double', isDouble);
+  $('#cardHead').style.background = c.color;
+  $('#cardTitle').textContent = c.icon + ' ' + c.name;
+  $('#cardPts').textContent = pts + ' pts';
+  $('#cardRubric').textContent = c.rubric;
+  $('#cardEmoji').textContent = d.e || ''; $('#cardEmoji').style.display = d.e ? 'block' : 'none';
+  $('#cardPrompt').innerHTML = mark(d.p); $('#cardPrompt').style.display = 'block';
+  $('#answerText').textContent = d.a; $('#answer').classList.remove('on');
+  $('#bonusText').textContent = d.b; $('#bonus').classList.remove('on');
+  $('#bonusBtns').innerHTML = `<button class="a1" data-bp="1">${esc(state.n1)} +${BONUS}</button><button class="a2" data-bp="2">${esc(state.n2)} +${BONUS}</button>`;
+  $('#btnrow').style.display = 'flex'; $('#revealBtn').style.display = ''; $('#bonusBtn').style.display = '';
+  $('#timerbar').style.display = 'flex';
+  stopTimer(); $('#clock').textContent = '–'; $('#clock').classList.remove('low');
+  $('#award').style.display = 'grid';
+  $('#award').innerHTML = `
+    <button class="a1" data-w="1">${esc(state.n1)} +${pts}</button>
+    <button class="a2" data-w="2">${esc(state.n2)} +${pts}</button>
+    <button class="ab" data-w="b">Both +${pts}</button>
+    <button class="a0" data-w="0">Nobody</button>`;
+  $('#overlay').classList.add('open'); $('#overlay').setAttribute('aria-hidden', 'false');
+  $('#closeBtn').focus();
+}
+function closeCard(){ stopTimer(); $('#overlay').classList.remove('open'); $('#overlay').setAttribute('aria-hidden', 'true'); current = null; }
+
+$('#award').addEventListener('click', e => {
+  const b = e.target.closest('button[data-w]'); if (!b || !current) return;
+  const w = b.dataset.w, pts = current.pts;
+  if (w === '1' || w === 'b') state.s1 += pts;
+  if (w === '2' || w === 'b') state.s2 += pts;
+  state.used[current.k] = { w, pts, label: w === '1' ? state.n1 : w === '2' ? state.n2 : w === 'b' ? 'Both' : '' };
+  save(); closeCard(); render();
+});
+$('#bonusBtns').addEventListener('click', e => {
+  const b = e.target.closest('button[data-bp]'); if (!b || b.disabled) return;
+  state['s' + b.dataset.bp] += BONUS; b.disabled = true; b.textContent = '✓ ' + b.textContent;
+  save(); $('#s1').textContent = state.s1; $('#s2').textContent = state.s2;
+});
+$('#revealBtn').addEventListener('click', () => { $('#answer').classList.add('on'); $('#revealBtn').style.display = 'none'; });
+$('#bonusBtn').addEventListener('click', () => { $('#bonus').classList.add('on'); $('#bonusBtn').style.display = 'none'; });
+$('#closeBtn').addEventListener('click', closeCard);
+$('#overlay').addEventListener('click', e => { if (e.target.id === 'overlay') closeCard(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#overlay').classList.contains('open')) closeCard(); });
+
+/* timer */
+function stopTimer(){ clearInterval(timer); timer = null; }
+document.querySelectorAll('.tbtn').forEach(b => b.addEventListener('click', () => {
+  stopTimer(); let left = +b.dataset.t; const c = $('#clock'); c.textContent = left; c.classList.remove('low');
+  timer = setInterval(() => { left--; c.textContent = left > 0 ? left : 'Cut!'; c.classList.toggle('low', left <= 5); if (left <= 0) stopTimer(); }, 1000);
+}));
+
+/* scores & names */
+document.querySelectorAll('.adj button').forEach(b => b.addEventListener('click', () => { state['s' + b.dataset.p] += +b.dataset.d; save(); render(); }));
+['n1', 'n2'].forEach(id => $('#' + id).addEventListener('input', e => { state[id] = e.target.value || (id === 'n1' ? 'Player 1' : 'Player 2'); save(); }));
+
+/* finish & reset */
+$('#reset').addEventListener('click', () => {
+  const btn = $('#reset');
+  if (!btn.dataset.armed){
+    btn.dataset.armed = '1'; btn.textContent = 'Click again to reset';
+    setTimeout(() => { delete btn.dataset.armed; btn.textContent = '↺ New game'; }, 3000);
+    return;
+  }
+  delete btn.dataset.armed; btn.textContent = '↺ New game';
+  const n1 = state.n1, n2 = state.n2; state = fresh(); state.n1 = n1; state.n2 = n2; save(); render();
+});
+$('#finish').addEventListener('click', () => {
+  const card = $('#card'); card.classList.remove('is-double');
+  $('#cardHead').style.background = 'var(--gold)';
+  $('#cardTitle').textContent = '🏆 That\'s a wrap!';
+  $('#cardPts').textContent = state.s1 + ' : ' + state.s2;
+  $('#cardRubric').textContent = '';
+  const tie = state.s1 === state.s2, winner = state.s1 > state.s2 ? state.n1 : state.n2;
+  $('#cardEmoji').style.display = 'block'; $('#cardEmoji').textContent = tie ? '🤝🎬' : '🏆🎬';
+  $('#cardPrompt').textContent = tie ? 'Different as your styles are, you\'re both stars! It\'s a draw!'
+    : `Such was ${winner}'s talent that nobody could stop them. And win they did!`;
+  $('#timerbar').style.display = 'none'; $('#btnrow').style.display = 'none';
+  $('#answer').classList.remove('on'); $('#bonus').classList.remove('on'); $('#award').style.display = 'none';
+  $('#overlay').classList.add('open'); $('#overlay').setAttribute('aria-hidden', 'false');
+  if (!tie && !matchMedia('(prefers-reduced-motion: reduce)').matches) confetti();
+});
+function confetti(){
+  const box = document.createElement('div'); box.className = 'confetti';
+  const cols = ['#F2C14E','#F78154','#7FC8A9','#5BC0EB','#B79CED','#F49AC2','#B5D99C','#FF6B5B'];
+  for (let i = 0; i < 90; i++){
+    const p = document.createElement('i');
+    p.style.left = Math.random() * 100 + 'vw'; p.style.background = cols[i % cols.length];
+    p.style.animationDuration = 2 + Math.random() * 2.5 + 's'; p.style.animationDelay = Math.random() * .8 + 's';
+    box.appendChild(p);
+  }
+  document.body.appendChild(box); setTimeout(() => box.remove(), 5500);
+}
+
+render();
+</script>
+</body>
+</html>
