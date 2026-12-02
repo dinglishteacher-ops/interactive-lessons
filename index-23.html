@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gadgets & buttons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, calm, encouraging; short bilingual labels for a learner who struggles to remember.
+   IDEA: a little "gadget lab": every phrase is a tiny machine you can watch working.
+   PICTURE: an animated scene per phrase (TV switching on, plug going in, battery draining), always the biggest thing.
+   COLOUR and TYPE: dinglish teal + magenta on pale paper, warm yellow for light/energy; Unbounded titles, Nunito body (Cyrillic).
+   LAYOUT: teal band with progress meter, tabs, then one large stage; stacks to one column on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F4F7F6,#0e1d20);--card:light-dark(#fff,#16292d);--ink:light-dark(#17444F,#e2f0ed);--mut:light-dark(#587077,#9db6b9);
+--tl:light-dark(#1f6a72,#7fd0c8);--mg:light-dark(#B23C7A,#e874ae);--mgd:light-dark(#86295b,#a8437a);--gl:#F2C14E;
+--sk:light-dark(#fff,#22393e);--gr:light-dark(#cbd9d7,#41595d);--stage:light-dark(#e1eeec,#12282c);--line:light-dark(#d5e2e0,#2a4449);
+--ok:#2f9e66;--bad:#d64545;--hl:light-dark(#fde9a9,#5a4a14);--d:3s}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--mg);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,14px)}
+header{background:#17444F;color:#fff;padding:22px 0 18px}
+h1{font:800 clamp(26px,4.2vw,40px)/1.05 Unbounded,sans-serif;margin:0 0 4px;text-wrap:balance}
+.sub{margin:0;color:#bfe0dc;font-size:15px}
+.meter{display:flex;gap:3px;margin-top:16px}
+.meter i{flex:1;height:10px;border-radius:3px;background:#2f6670}
+.meter i.l1{background:#e9a6c8}.meter i.l2{background:#d2669d}.meter i.l3{background:var(--gl)}
+.mlab{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:14px;color:#cfe7e4;margin-top:6px}
+.mlab b{color:#fff}
+nav{display:flex;gap:8px;padding:14px 0 6px;flex-wrap:wrap}
+nav a{flex:1 1 0;text-align:center;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-weight:800;min-height:48px}
+nav a small{display:block;font-weight:600;color:var(--mut);font-size:13px}
+nav a.on{background:var(--mg);border-color:var(--mg);color:#fff}nav a.on small{color:#ffe0ef}
+main{padding:10px 0 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(14px,2.4vw,26px)}
+.stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(14px,2.5vw,30px);align-items:center}
+.scene{background:var(--stage);border-radius:18px;padding:10px;border:0;width:100%;display:block}
+.scene svg,.tile svg{width:100%;height:auto;display:block}
+.topic{font-size:14px;font-weight:800;color:var(--tl)}
+.ph{font:800 clamp(28px,4.6vw,44px)/1.08 Unbounded,sans-serif;margin:6px 0 8px;text-wrap:balance}
+.ipa{font-family:"Noto Sans","Segoe UI","Lucida Sans Unicode",system-ui,sans-serif;color:var(--mut);font-size:18px}
+.pr{display:inline-block;background:var(--stage);border-radius:999px;padding:2px 12px;margin-left:6px;font-weight:600;font-size:16px}
+.tr{font-size:21px;font-weight:800;margin:10px 0 4px}
+.ex{background:var(--stage);border-radius:14px;padding:10px 14px;margin:12px 0}
+.ex mark,.gap mark{background:var(--hl);color:inherit;border-radius:4px;padding:0 3px;font-weight:800}
+.tip{font-size:15px;color:var(--mut);margin:6px 0 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:8px 16px;font-weight:800;display:inline-flex;align-items:center;gap:8px}
+.btn svg{width:20px;height:20px}
+.btn.pri{background:var(--mg);border-color:var(--mg);color:#fff}
+.btn.ghost{background:transparent}
+.btn:hover{border-color:var(--mg)}
+.cnt{margin-left:auto;font-weight:800;color:var(--mut);font-variant-numeric:tabular-nums}
+.map{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.map h3{font-size:14px;margin:0 0 8px;color:var(--tl)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:15px;font-weight:600;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.chip.on{border-color:var(--mg);background:var(--mg);color:#fff}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--gr);flex:none}
+.dot.l1{background:#e9a6c8}.dot.l2{background:#d2669d}.dot.l3{background:var(--gl)}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:800;color:var(--mut);font-size:15px;margin-bottom:10px}
+.pbar{height:8px;background:var(--stage);border-radius:4px;overflow:hidden;margin-bottom:16px}.pbar i{display:block;height:100%;background:var(--mg);transition:width .3s}
+.qgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2.4vw,28px);align-items:center}
+.qtxt{font:800 clamp(22px,3.4vw,30px)/1.2 Unbounded,sans-serif;margin:0 0 6px;text-wrap:balance}
+.qhint{color:var(--mut);margin:0 0 14px;font-size:15px}
+.gap{font-size:22px;font-weight:600;background:var(--stage);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{min-height:56px;text-align:left;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:10px 14px;font-weight:800;font-size:17px;display:flex;gap:10px;align-items:center}
+.opt kbd{font:700 12px Nunito;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--mut)}
+.opt:hover:not(:disabled){border-color:var(--mg)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+.opt:disabled{cursor:default}
+.listen{width:120px;height:120px;border-radius:50%;border:0;background:var(--mg);color:#fff;display:grid;place-items:center;margin:8px auto}
+.listen svg{width:52px;height:52px}
+.inp{width:100%;font-size:20px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:700;min-height:52px}
+.inp.ok{border-color:var(--ok)}.inp.bad{border-color:var(--bad)}
+.pat{font-family:"Noto Sans",system-ui,monospace;letter-spacing:.12em;font-size:20px;color:var(--mut);margin:6px 0 10px}
+.fb{margin-top:14px;border-radius:14px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.fb.ok{background:color-mix(in srgb,var(--ok) 15%,var(--card))}.fb.bad{background:color-mix(in srgb,var(--bad) 13%,var(--card))}
+.fb p{margin:0}
+.res h2{font:800 clamp(24px,3.6vw,34px)/1.1 Unbounded,sans-serif;margin:0 0 8px}
+.big{font:800 clamp(44px,8vw,72px)/1 Unbounded,sans-serif;color:var(--mg)}
+.mist{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:14px 0}
+.mist div{background:var(--stage);border-radius:12px;padding:8px 12px}
+.mist b{display:block}
+textarea.cp{width:100%;min-height:120px;margin-top:10px;border-radius:12px;padding:10px;font:14px/1.4 Nunito}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tile{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:8px;min-height:110px;display:grid;place-items:center;font-weight:800;font-size:17px;text-align:center;transition:transform .15s}
+.tile.s{background:var(--stage)}
+.tile.sel{border-color:var(--mg);transform:scale(.97)}
+.tile.done{border-color:var(--ok);opacity:.45}
+.tile.no{border-color:var(--bad);animation:no .3s}
+@keyframes no{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.hide{display:none!important}
+footer{color:var(--mut);font-size:14px;padding:0 0 30px}
+
+/* scene paint */
+.i{fill:var(--ink)}.s{fill:var(--sk)}.g{fill:var(--gr)}.m{fill:var(--mg)}.md{fill:var(--mgd)}.y{fill:var(--gl)}.t{fill:var(--tl)}.gn{fill:#3bb273}.rd{fill:#e0483e}.sk2{fill:#f3c9a6}.dk{fill:#0f2a30}.ice{fill:#bfe6f5;opacity:.8}
+.ln{stroke:var(--ink);stroke-width:3}
+.o{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.o.yl{stroke:var(--gl)}.o.ms{stroke:var(--mg)}.o.ts{stroke:var(--tl)}.o.ws{stroke:#fff}.o.rs{stroke:#e0483e}
+.zz{font:800 18px Nunito,sans-serif;fill:var(--tl)}.lb{font:800 12px Nunito,sans-serif;fill:#fff;text-anchor:middle}.vt{font:800 13px Nunito,sans-serif;fill:var(--ink);text-anchor:middle}
+.fbx{transform-box:fill-box;transform-origin:center}.fbb{transform-box:fill-box;transform-origin:center bottom}.fbl{transform-box:fill-box;transform-origin:left center}
+.a-show{animation:show var(--d) infinite}.a-hide{opacity:0;animation:hide var(--d) infinite}.a-show2{animation:show2 var(--d) infinite}
+.a-knobUp{animation:knobUp var(--d) infinite}.a-knobDown{transform:translateY(22px);animation:knobDown var(--d) infinite}
+.a-plugIn{animation:plugIn var(--d) infinite}.a-plugOut{transform:translateX(-34px);animation:plugOut var(--d) infinite}
+.a-fillUp{animation:fillUp var(--d) infinite}.a-recharge{animation:recharge var(--d) infinite}
+.a-spin{animation:spin 1.8s linear infinite}.a-press{animation:press var(--d) infinite}.a-finger{animation:finger var(--d) infinite}
+.a-ring{animation:ring var(--d) infinite}.a-palm{animation:palm var(--d) infinite}.a-pulse{animation:pulse 1.6s ease-in-out infinite}
+.a-setHand{transform:rotate(210deg);animation:setHand var(--d) infinite}.a-pop{animation:pop var(--d) infinite}
+.a-prog{opacity:0;stroke-dasharray:63;animation:prog var(--d) infinite}.a-drain{transform:scaleX(0);animation:drain var(--d) infinite}
+.a-blink{animation:blink 1s steps(1) infinite}.a-tapF{animation:tapF var(--d) infinite}.a-ripple{opacity:0;animation:ripple var(--d) infinite}
+.a-lit{animation:lit var(--d) infinite}.a-unlit{opacity:.15;animation:unlit var(--d) infinite}
+.a-zIn{transform:scale(1.8);animation:zIn var(--d) infinite}.a-zOut{animation:zOut var(--d) infinite}
+.a-spA{transform:translate(-24px,-16px);animation:spA var(--d) infinite}.a-spB{transform:translate(24px,16px);animation:spB var(--d) infinite}
+.a-piA{animation:piA var(--d) infinite}.a-piB{animation:piB var(--d) infinite}
+.a-drop{transform:translateY(16px);animation:drop var(--d) infinite}.a-bar{animation:bar var(--d) infinite}
+.a-goIn{transform:translateX(8px);animation:goIn var(--d) infinite}.a-goOut{transform:translateX(50px);animation:goOut var(--d) infinite}
+.a-flash{opacity:0;animation:flash var(--d) infinite}.a-thumb{transform:translate(-40px,30px) scale(.4);animation:thumb var(--d) infinite}
+.a-side{animation:side var(--d) infinite}.a-dim{animation:dim var(--d) infinite}.a-stop{transform:rotate(300deg);animation:stop var(--d) infinite}
+.a-shake{animation:shake 1s infinite}.a-puff{opacity:.5;animation:puff 2.4s infinite}
+@keyframes show{0%,30%{opacity:0}40%,100%{opacity:1}}
+@keyframes hide{0%,30%{opacity:1}40%,100%{opacity:0}}
+@keyframes show2{0%,55%{opacity:0}65%,100%{opacity:1}}
+@keyframes knobUp{0%,22%{transform:translateY(22px)}34%,100%{transform:none}}
+@keyframes knobDown{0%,22%{transform:none}34%,100%{transform:translateY(22px)}}
+@keyframes plugIn{0%,12%{transform:translateX(-34px)}38%,100%{transform:none}}
+@keyframes plugOut{0%,22%{transform:none}48%,100%{transform:translateX(-34px)}}
+@keyframes fillUp{0%{transform:scaleY(.08)}75%,100%{transform:scaleY(1)}}
+@keyframes recharge{0%{transform:scaleX(1);fill:#3bb273}40%,50%{transform:scaleX(.1);fill:#e0483e}90%,100%{transform:scaleX(1);fill:#3bb273}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes press{0%,35%{transform:none}45%,60%{transform:translateY(8px)}72%,100%{transform:none}}
+@keyframes finger{0%{transform:translateY(-34px)}35%{transform:none}45%,60%{transform:translateY(8px)}78%,100%{transform:translateY(-34px)}}
+@keyframes ring{0%,40%{transform:rotate(0)}4%,12%,20%,28%,36%{transform:rotate(-7deg)}8%,16%,24%,32%{transform:rotate(7deg)}}
+@keyframes palm{0%,28%{transform:translateY(-64px)}40%,56%{transform:none}72%,100%{transform:translateY(-64px)}}
+@keyframes pulse{0%,100%{transform:scale(.93);opacity:.55}50%{transform:scale(1.04);opacity:1}}
+@keyframes setHand{0%,10%{transform:rotate(0)}55%,100%{transform:rotate(210deg)}}
+@keyframes pop{0%,55%{transform:scale(0)}68%{transform:scale(1.25)}76%,100%{transform:scale(1)}}
+@keyframes prog{0%{stroke-dashoffset:63;opacity:1}50%{stroke-dashoffset:0;opacity:1}56%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes drain{0%{transform:scaleX(.4)}45%,100%{transform:scaleX(0)}}
+@keyframes blink{0%{opacity:1}50%{opacity:.15}}
+@keyframes tapF{0%{transform:translateY(26px)}30%,42%{transform:none}62%,100%{transform:translateY(26px)}}
+@keyframes ripple{0%,30%{transform:scale(.2);opacity:0}36%{opacity:1}72%,100%{transform:scale(1.7);opacity:0}}
+@keyframes lit{0%{opacity:.15}12%,78%{opacity:1}92%,100%{opacity:.15}}
+@keyframes unlit{0%{opacity:1}12%,78%{opacity:.15}92%,100%{opacity:1}}
+@keyframes zIn{0%,15%{transform:scale(1)}70%,100%{transform:scale(1.8)}}
+@keyframes zOut{0%,15%{transform:scale(1.8)}70%,100%{transform:scale(1)}}
+@keyframes spA{0%,15%{transform:none}70%,100%{transform:translate(-24px,-16px)}}
+@keyframes spB{0%,15%{transform:none}70%,100%{transform:translate(24px,16px)}}
+@keyframes piA{0%,15%{transform:translate(-24px,-16px)}70%,100%{transform:none}}
+@keyframes piB{0%,15%{transform:translate(24px,16px)}70%,100%{transform:none}}
+@keyframes drop{0%{transform:translateY(-10px);opacity:0}15%{opacity:1}60%{transform:translateY(34px);opacity:1}72%,100%{transform:translateY(34px);opacity:0}}
+@keyframes bar{0%{transform:scaleX(0)}70%,100%{transform:scaleX(1)}}
+@keyframes goIn{0%{transform:translateX(-50px);opacity:0}15%{opacity:1}60%{transform:translateX(8px);opacity:1}76%,100%{transform:translateX(8px);opacity:0}}
+@keyframes goOut{0%,10%{transform:translateX(-10px);opacity:0}25%{opacity:1}70%{transform:translateX(50px);opacity:1}86%,100%{transform:translateX(50px);opacity:0}}
+@keyframes flash{0%,28%{opacity:0}32%{opacity:.95}50%,100%{opacity:0}}
+@keyframes thumb{0%,34%{transform:none;opacity:0}40%{transform:none;opacity:1}75%,100%{transform:translate(-40px,30px) scale(.4);opacity:1}}
+@keyframes side{0%,20%,34%,100%{transform:none}26%,30%{transform:translateX(-3px)}}
+@keyframes dim{0%,20%{opacity:1}35%,55%{opacity:.15}75%,100%{opacity:1}}
+@keyframes stop{0%{transform:rotate(0)}30%,100%{transform:rotate(300deg)}}
+@keyframes shake{0%,40%,100%{transform:none}10%{transform:translateX(-4px) rotate(-2deg)}20%{transform:translateX(4px) rotate(2deg)}30%{transform:translateX(-3px)}}
+@keyframes puff{0%{transform:translateY(0) scale(.5);opacity:0}20%{opacity:.8}100%{transform:translateY(-40px) scale(1.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){svg *{animation:none!important}.tile,.pbar i{transition:none}}
+@media (max-width:760px){.stage,.qgrid{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){nav a{padding:8px 4px;font-size:15px}nav a small{font-size:12px}.opts{grid-template-columns:1fr}.tile{min-height:92px;font-size:15px}.ph{margin-top:2px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Gadgets & buttons</h1>
+  <p class="sub">30 фраз про техніку: дивись, запам'ятовуй, тренуй</p>
+  <div class="meter" id="meter" aria-hidden="true"></div>
+  <div class="mlab"><span>Вивчено: <b id="mcount">0</b> / 30</span><span>сірий — нове · рожевий — вчу · жовтий — знаю</span></div>
+</div></header>
+<div class="wrap">
+  <nav id="tabs">
+    <a href="#learn">Learn<small>Вчимо слова</small></a>
+    <a href="#practice">Practice<small>Тренуємо</small></a>
+    <a href="#pairs">Pairs<small>Знайди пару</small></a>
+  </nav>
+  <main>
+    <section id="v-learn"></section>
+    <section id="v-practice" class="hide"></section>
+    <section id="v-pairs" class="hide"></section>
+  </main>
+  <footer>dinglish · торкнись картинки, щоб побачити анімацію ще раз</footer>
+</div>
+<script>
+{
+const TOP={p:'Power & plugs · Живлення',b:'Buttons & sound · Кнопки й звук',s:'Screen & calls · Екран',a:'Apps & internet · Застосунки'};
+const RAW=[
+['turnon','turn on','tɜːn ɒn','тьон он','вмикати','[Turn on] the TV, please.','p','turnoff','switchon'],
+['turnoff','turn off','tɜːn ɒf','тьон оф','вимикати',"Don't forget to [turn off] the TV.",'p','turnon','switchoff'],
+['switchon','switch on','swɪtʃ ɒn','свіч он','вмикати','Can you [switch on] the light?','p','switchoff','turnon'],
+['switchoff','switch off','swɪtʃ ɒf','свіч оф','вимикати','[Switch off] the light when you leave.','p','switchon','turnoff'],
+['plugin','plug in','plʌɡ ɪn','плаґ ін','підключати до розетки','[Plug in] the kettle, please.','p','unplug'],
+['unplug','unplug','ˌʌnˈplʌɡ','анплаґ','відключати від розетки','[Unplug] the charger at night.','p','plugin'],
+['plug','plug','plʌɡ','плаґ','вилка',"This [plug] doesn't fit.",'p'],
+['socket','socket','ˈsɒkɪt','со́кіт','розетка; гніздо для штекера','Is there a [socket] near the bed?','p'],
+['charge','charge','tʃɑːdʒ','чардж','заряджати','I [charge] my phone every night.','p'],
+['recharge','recharge','ˌriːˈtʃɑːdʒ','річардж','заряджати знову, підзаряджати','I need to [recharge] my headphones.','p'],
+['batdead','the battery is dead','ðə ˈbætəri ɪz ded','зе бе́тері із дед','батарея розряджена',"I can't call you — [the battery is dead].",'p'],
+['press','press the button','pres ðə ˈbʌtən','прес зе ба́тен','натискати кнопку','[Press the button] to start.','b'],
+['snooze','hit the snooze button','hɪt ðə snuːz ˈbʌtən','хіт зе сну́з ба́тен','натиснути кнопку відкладення будильника (щоб він задзвонив пізніше)','I always [hit the snooze button] in the morning.','b'],
+['setalarm','set the alarm','set ði əˈlɑːm','сет зі ела́м','ставити будильник',"I [set the alarm] for 7 o'clock.",'b'],
+['turnup','turn up','tɜːrn ʌp','терн ап','збільшити (гучність)','[Turn up] the music — I love this song!','b','turndown'],
+['turndown','turn down','tɜːrn daʊn','терн даун','зменшити (гучність)','Please [turn down] the TV — the baby is sleeping.','b','turnup'],
+['tap','tap the screen','tæp ðə skriːn','теп зе скрін','торкнутися екрана','[Tap the screen] to open the photo.','s'],
+['zoomin','zoom in','zuːm ɪn','зум ін','наблизити зображення',"[Zoom in] — I can't read the text.",'s','zoomout'],
+['zoomout','zoom out','zuːm aʊt','зум аут','віддалити зображення','[Zoom out] to see the whole map.','s','zoomin'],
+['screenshot','take a screenshot','teɪk ə ˈskriːnʃɒt','тейк е скріншот','зробити знімок екрана','[Take a screenshot] and send it to me.','s'],
+['videocall','make a video call','meɪk ə ˈvɪdiəʊ kɔːl','мейк е ві́діоу кол','здійснити відеодзвінок',"Let's [make a video call] on Sunday.",'s'],
+['install','install an app','ɪnˈstɔːl ən æp','інсто́л ен еп','встановити застосунок','I want to [install an app] for English.','a'],
+['download','download','ˌdaʊnˈləʊd','даунло́уд','завантажити','[Download] the file and open it.','a'],
+['update','update','ʌpˈdeɪt','апде́йт','оновити',"[Update] the app — there's a new version.",'a'],
+['restart','restart','ˌriːˈstɑːrt','рістарт','перезапустити','[Restart] your phone and try again.','a'],
+['login','log in','lɒɡ ɪn','лог ін','увійти в обліковий запис','[Log in] with your email and password.','a','logout'],
+['logout','log out','lɒɡ aʊt','лог аут','вийти з облікового запису',"Don't forget to [log out] on a school computer.",'a','login'],
+['wifi','connect to Wi-Fi','kəˈnekt tə ˈwaɪ faɪ','коне́кт ту вай-фай','підключитися до Wi-Fi',"I can't [connect to Wi-Fi] in this café.",'a'],
+['froze','it froze','ɪt frəʊz','іт фроуз','воно зависло','I clicked on the video and [it froze].','a'],
+['notworking','it’s not working','ɪts nɒt ˈwɜːrkɪŋ','ітс нот во́ркінґ','це не працює',"Can you help me with the printer? [It's not working].",'a']];
+const W=RAW.map(r=>({id:r[0],en:r[1],ipa:r[2],pr:r[3],tr:r[4],ex:r[5],t:r[6],opp:r[7],syn:r[8]}));
+const BY=Object.fromEntries(W.map(w=>[w.id,w]));
+const TIPS={turnon:'Turn on = switch on. «Switch» частіше кажуть про світло й вимикачі.',switchon:'Switch on = turn on. Найчастіше — про світло.',turnoff:'Turn off = switch off.',switchoff:'Switch off = turn off.',plug:'Plug — це річ (вилка). Plug in — дія (вставити в розетку).',socket:'Plug іде в socket: вилка → розетка.',recharge:'re- = ще раз: charge → recharge, start → restart.',restart:'re- = ще раз: start → restart.',froze:'froze — минулий час від freeze (замерзати).',zoomin:'in — ближче, out — далі.',login:'in — заходиш, out — виходиш.'};
+
+/* ---------- scenes ---------- */
+const PH='<rect class="i" x="62" y="6" width="76" height="128" rx="14"/><rect class="s" x="68" y="18" width="64" height="104" rx="5"/><rect class="g" x="90" y="10" width="20" height="3" rx="1.5"/>';
+const LAP='<rect class="i" x="36" y="14" width="128" height="86" rx="8"/><rect class="s" x="43" y="21" width="114" height="72" rx="3"/><path class="i" d="M22 100h156l-10 12H32z"/>';
+const tv=on=>`<rect class="i" x="30" y="12" width="132" height="88" rx="10"/><rect class="dk" x="38" y="20" width="116" height="72" rx="4"/>
+<g class="${on?'a-show':'a-hide'}"><rect class="t" x="38" y="20" width="116" height="72" rx="4"/><circle class="y" cx="124" cy="42" r="10"/><path class="gn" d="M38 92V78q28-22 54-4 24-14 62 6v12z"/></g>
+<path class="o" d="M78 100l-10 18M114 100l10 18M58 118h76"/>
+<g transform="translate(166 92)"><rect class="g ln" width="24" height="42" rx="7"/><circle class="m a-pulse fbx" cx="12" cy="11" r="5"/><circle class="i" cx="8" cy="24" r="2"/><circle class="i" cx="16" cy="24" r="2"/><circle class="i" cx="8" cy="32" r="2"/><circle class="i" cx="16" cy="32" r="2"/></g>`;
+const sw=on=>`<path class="o" d="M70 0v24"/><path class="i" d="M62 24h16l3 9H59z"/><circle class="g ln" cx="70" cy="50" r="16"/>
+<g class="${on?'a-show':'a-hide'}"><circle class="y" cx="70" cy="50" r="16"/><path class="o yl" d="M70 76v12M48 68l-9 7M92 68l9 7M44 48H30M96 48h14"/></g>
+<rect class="s ln" x="128" y="38" width="46" height="76" rx="9"/><rect class="g" x="141" y="52" width="20" height="48" rx="4"/><rect class="m ${on?'a-knobUp':'a-knobDown'}" x="143" y="54" width="16" height="22" rx="3"/>`;
+const plg=on=>`<g class="${on?'a-plugIn':'a-plugOut'}"><path class="o" d="M-80 71H96" style="stroke-width:6"/><rect class="m" x="96" y="50" width="36" height="42" rx="9"/><rect class="g ln" x="132" y="58" width="24" height="8" rx="3"/><rect class="g ln" x="132" y="76" width="24" height="8" rx="3"/></g>
+<rect class="s ln" x="150" y="20" width="48" height="102" rx="6"/><rect class="i" x="150" y="58" width="9" height="8"/><rect class="i" x="150" y="76" width="9" height="8"/><circle class="gn ${on?'a-show':'a-hide'}" cx="178" cy="38" r="7"/>`;
+const vol=up=>`<path class="i" d="M20 54h18l24-20v72L38 86H20z"/>`+[0,1,2,3,4].map(i=>{const h=16+i*16;return `<rect class="${i<2?'t':'m'} ${up?'a-lit':'a-unlit'}" style="animation-delay:${(up?i:4-i)*.3}s" x="${82+i*21}" y="${116-h}" width="13" height="${h}" rx="3"/>`}).join('')+`<path class="o ms" d="${up?'M182 12v20M172 22h20':'M172 22h20'}" style="stroke-width:5"/>`;
+const zoom=zin=>`<rect class="s" x="34" y="14" width="132" height="108" rx="8" style="stroke:var(--ink);stroke-width:4"/>
+<svg x="38" y="18" width="124" height="100" viewBox="-62 -50 124 100"><g class="${zin?'a-zIn':'a-zOut'}"><rect class="t" x="-62" y="-50" width="124" height="100"/><circle class="y" cx="26" cy="-22" r="10"/><path class="gn" d="M-62 50-24 2 0 24 22-6 62 50z"/><path class="s" d="M-24 2l-8 10h16z"/></g></svg>
+<g class="${zin?'a-spA':'a-piA'}"><circle class="sk2 ln" cx="100" cy="68" r="8"/></g><g class="${zin?'a-spB':'a-piB'}"><circle class="sk2 ln" cx="100" cy="68" r="8"/></g>`;
+const door=(x)=>`<rect class="i" x="${x}" y="14" width="58" height="114" rx="4"/><rect class="dk" x="${x+8}" y="22" width="42" height="106"/><circle class="y" cx="${x+44}" cy="76" r="3"/>`;
+const ticks=Array.from({length:12},(_,k)=>{const a=k*Math.PI/6,r1=k%3?44:40;return `M${(100+Math.sin(a)*r1).toFixed(1)} ${(72-Math.cos(a)*r1).toFixed(1)}L${(100+Math.sin(a)*48).toFixed(1)} ${(72-Math.cos(a)*48).toFixed(1)}`}).join('');
+const arc=r=>{const d=(r*.707).toFixed(1);return `M${100-d} ${80-d}A${r} ${r} 0 0 1 ${+(100)+ +d} ${80-d}`};
+const S={
+turnon:tv(1),turnoff:tv(0),switchon:sw(1),switchoff:sw(0),plugin:plg(1),unplug:plg(0),turnup:vol(1),turndown:vol(0),zoomin:zoom(1),zoomout:zoom(0),
+plug:`<circle class="o yl a-pulse fbx" cx="104" cy="70" r="58" style="stroke-dasharray:8 8"/><path class="o" d="M0 98c30 0 30-28 62-28" style="stroke-width:7"/><rect class="m" x="60" y="44" width="62" height="52" rx="14"/><rect class="g ln" x="122" y="54" width="34" height="9" rx="4.5"/><rect class="g ln" x="122" y="77" width="34" height="9" rx="4.5"/>`,
+socket:`<circle class="o yl a-pulse fbx" cx="100" cy="70" r="62" style="stroke-dasharray:8 8"/><rect class="s" x="52" y="22" width="96" height="96" rx="20" style="stroke:var(--ink);stroke-width:4"/><circle class="g" cx="100" cy="70" r="34"/><circle class="i" cx="86" cy="70" r="6"/><circle class="i" cx="114" cy="70" r="6"/><rect class="i" x="96" y="37" width="8" height="7" rx="2"/><rect class="i" x="96" y="96" width="8" height="7" rx="2"/>`,
+charge:PH+`<path class="o" d="M100 134v8" style="stroke-width:6"/><rect class="o" x="82" y="44" width="36" height="62" rx="5"/><rect class="i" x="92" y="38" width="16" height="6" rx="2"/><rect class="gn a-fillUp fbb" x="87" y="49" width="26" height="52" rx="2"/><path class="y" d="M103 56l-12 21h9l-4 17 13-23h-9z" style="stroke:var(--ink);stroke-width:1.5"/>`,
+recharge:`<rect class="o" x="26" y="46" width="128" height="56" rx="10" style="stroke-width:5"/><rect class="i" x="154" y="62" width="10" height="24" rx="3"/><rect class="gn a-recharge fbl" x="34" y="54" width="112" height="40" rx="4"/>
+<g transform="translate(176 26)"><g class="a-spin"><path class="o ms" d="M-13 0A13 13 0 1 1 0 13" style="stroke-width:5"/><path class="m" d="M-20-2h14l-7 10z"/></g></g>`,
+batdead:PH+`<rect class="o" x="78" y="58" width="42" height="24" rx="4"/><rect class="i" x="120" y="64" width="5" height="12" rx="1"/><rect class="rd a-drain fbl" x="82" y="62" width="34" height="16" rx="2"/>
+<g class="a-show2"><rect class="dk" x="68" y="18" width="64" height="104" rx="5"/><g class="a-blink"><rect class="o rs" x="84" y="62" width="30" height="16" rx="3"/><rect class="rd" x="114" y="67" width="3" height="6"/></g></g>`,
+press:`<ellipse class="i" cx="100" cy="118" rx="62" ry="15"/><g class="a-press"><rect class="md" x="60" y="82" width="80" height="26"/><ellipse class="md" cx="100" cy="108" rx="40" ry="10"/><ellipse class="m" cx="100" cy="82" rx="40" ry="11"/></g>
+<g class="a-finger"><rect class="sk2 ln" x="88" y="-30" width="24" height="102" rx="12"/><path class="o" d="M94 62h12" style="stroke-width:2"/></g>`,
+snooze:`<g class="a-ring fbx"><circle class="m" cx="66" cy="44" r="15"/><circle class="m" cx="134" cy="44" r="15"/><path class="o" d="M72 118l-9 14M128 118l9 14"/><circle class="s" cx="100" cy="82" r="42" style="stroke:var(--ink);stroke-width:6"/><path class="o" d="M100 82V60M100 82l14 9"/></g>
+<rect class="i" x="86" y="30" width="28" height="9" rx="3"/><g class="a-palm"><rect class="sk2 ln" x="72" y="-34" width="56" height="62" rx="16"/></g><text class="zz a-show2" x="146" y="28">z Z z</text>`,
+setalarm:`<circle class="s" cx="100" cy="72" r="54" style="stroke:var(--ink);stroke-width:6"/><path class="o" d="${ticks}" style="stroke-width:3"/>
+<g transform="translate(100 72)"><path class="o" d="M0 0L-20-12"/><path class="o" d="M0 0V-34" style="stroke-width:3"/><path class="o ms a-setHand" d="M0 0V-42" style="stroke-width:5"/><circle class="m a-setHand" cy="-42" r="5"/><circle class="i" r="5"/></g>
+<g class="a-show2"><rect class="m" x="148" y="6" width="46" height="22" rx="11"/><text class="lb" x="171" y="21">7:00</text></g>`,
+install:PH+`<rect class="t" x="74" y="28" width="15" height="15" rx="4"/><rect class="y" x="93" y="28" width="15" height="15" rx="4"/><rect class="m" x="112" y="28" width="15" height="15" rx="4"/><rect class="g" x="74" y="49" width="15" height="15" rx="4"/><rect class="t" x="93" y="49" width="15" height="15" rx="4"/>
+<circle class="o ms a-prog" cx="119.5" cy="56.5" r="10" style="stroke-width:3"/><rect class="gn a-pop fbx" x="112" y="49" width="15" height="15" rx="4"/><rect class="m a-pulse fbx" x="78" y="98" width="44" height="14" rx="7"/>`,
+tap:PH+`<rect class="g" x="74" y="28" width="52" height="10" rx="3"/><rect class="g" x="74" y="44" width="40" height="10" rx="3"/><rect class="y" x="88" y="72" width="24" height="24" rx="6"/>
+<circle class="o ms a-ripple fbx" cx="100" cy="84" r="14"/><g class="a-tapF"><rect class="sk2 ln" x="89" y="86" width="22" height="70" rx="11"/></g>`,
+videocall:`<rect class="o ms a-pulse fbx" x="54" y="1" width="92" height="138" rx="18" style="stroke-width:3"/>`+PH+`<rect class="t" x="68" y="18" width="64" height="104" rx="5"/><circle class="sk2" cx="96" cy="62" r="14"/><path class="sk2" d="M72 112q24-36 48 0z"/>
+<rect class="m ln" x="106" y="24" width="22" height="30" rx="4"/><circle class="sk2" cx="117" cy="36" r="6"/><path class="sk2" d="M109 53q8-12 16 0z"/><circle class="rd" cx="100" cy="114" r="6"/>`,
+screenshot:PH+`<rect class="t" x="68" y="18" width="64" height="104" rx="5"/><circle class="y" cx="112" cy="40" r="9"/><path class="gn" d="M68 122V92l20-20 18 18 12-10 14 14v28z"/>
+<rect class="m a-side" x="138" y="38" width="5" height="20" rx="2"/><rect class="m" x="57" y="34" width="5" height="26" rx="2"/>
+<rect class="a-flash" x="68" y="18" width="64" height="104" rx="5" fill="#fff"/><g class="a-thumb fbx"><rect class="s" x="68" y="18" width="64" height="104" rx="5" style="stroke:var(--mg);stroke-width:5"/><rect class="t" x="72" y="22" width="56" height="96" rx="3"/><circle class="y" cx="110" cy="42" r="8"/><path class="gn" d="M72 118V94l18-18 16 16 10-8 12 12v22z"/></g>`,
+download:`<g class="g"><circle cx="76" cy="38" r="20"/><circle cx="104" cy="28" r="26"/><circle cx="132" cy="40" r="18"/><rect x="58" y="36" width="92" height="24" rx="12"/></g>
+<g class="a-drop"><path class="m" d="M94 46h12v20h10l-16 18-16-18h10z"/></g><path class="o" d="M56 96v18h88V96" style="stroke-width:6"/>
+<rect class="g" x="56" y="124" width="88" height="8" rx="4"/><rect class="m a-bar fbl" x="56" y="124" width="88" height="8" rx="4"/>`,
+froze:LAP+`<rect class="g" x="52" y="30" width="96" height="10" rx="2"/><rect class="g" x="52" y="46" width="54" height="7" rx="2"/><path class="i" d="M122 64v18l5-5 4 8 4-2-4-8h7z"/>
+<g transform="translate(86 70)"><g class="a-stop"><path class="o ms" d="M0-11a11 11 0 1 1-11 11" style="stroke-width:4"/></g></g>
+<g class="a-show"><rect class="ice" x="43" y="21" width="114" height="72" rx="3"/><g transform="translate(138 38)"><path class="o ws" d="M0-10v20M-9-5l18 10M-9 5l18-10" style="stroke-width:3"/></g><g transform="translate(58 80)"><path class="o ws" d="M0-8v16M-7-4l14 8M-7 4l14-8" style="stroke-width:3"/></g></g>`,
+login:`<rect class="s ln" x="16" y="18" width="78" height="24" rx="6"/>`+[0,1,2,3].map(k=>`<circle class="i a-show" cx="${30+k*13}" cy="30" r="4"/>`).join('')+door(124)+`<g class="a-goIn"><path class="m" d="M36 64h54V50l28 22-28 22V80H36z"/></g>`,
+logout:door(18)+`<g class="a-goOut"><path class="m" d="M56 64h54V50l28 22-28 22V80H56z"/></g>`,
+update:PH+`<g transform="translate(100 58)"><g class="a-spin"><path class="o ts" d="M-19-5A19 19 0 0 1 15-11" style="stroke-width:5"/><path class="t" d="M9-22l13 10-15 5z"/><path class="o ts" d="M19 5A19 19 0 0 1-15 11" style="stroke-width:5"/><path class="t" d="M-9 22l-13-10 15-5z"/></g></g>
+<text class="vt a-hide" x="100" y="100">v1.0</text><text class="vt a-show" x="100" y="100">v2.0</text><rect class="g" x="76" y="108" width="48" height="6" rx="3"/><rect class="m a-bar fbl" x="76" y="108" width="48" height="6" rx="3"/>`,
+restart:`<g transform="translate(100 70)"><g class="a-spin"><path class="o ms" d="M0-54A54 54 0 1 1-47-27" style="stroke-width:6"/><path class="m" d="M-58-36l20 1-9 17z"/></g>
+<g class="a-dim"><path class="o" d="M-18-20A27 27 0 1 0 18-20" style="stroke-width:8"/><path class="o" d="M0-34V-4" style="stroke-width:8"/></g></g>`,
+wifi:`<circle class="t a-lit" cx="100" cy="80" r="7"/>`+[18,34,50].map((r,k)=>`<path class="o ts a-lit" style="stroke-width:7;animation-delay:${(k+1)*.3}s" d="${arc(r)}"/>`).join('')+
+`<rect class="i" x="70" y="96" width="60" height="36" rx="4"/><rect class="s" x="75" y="101" width="50" height="26"/><path class="i" d="M60 132h80l-6 6H66z"/>
+<g class="a-show2" transform="translate(166 34)"><circle class="gn" r="14"/><path class="o ws" d="M-6 0l4 5 8-9" style="stroke-width:3"/></g>`,
+notworking:`<circle class="g a-puff fbx" cx="78" cy="32" r="9"/><circle class="g a-puff fbx" style="animation-delay:.8s" cx="102" cy="26" r="11"/><circle class="g a-puff fbx" style="animation-delay:1.6s" cx="124" cy="32" r="8"/>
+<g class="a-shake fbx"><rect class="i" x="62" y="34" width="76" height="22" rx="3"/><rect class="g ln" x="42" y="50" width="116" height="56" rx="10"/><rect class="s ln" x="64" y="92" width="72" height="36"/><path class="o" d="M74 104h44M74 115h30" style="stroke-width:3"/><circle class="rd a-blink" cx="142" cy="64" r="5"/></g>
+<g transform="translate(168 26)"><circle class="rd" r="15"/><path class="o ws" d="M-6-6 6 6M6-6-6 6" style="stroke-width:3"/></g>`};
+const svg=(id,label='')=>`<svg viewBox="0 0 200 140" role="img" aria-label="${label}">${S[id]}</svg>`;
+
+/* ---------- state ---------- */
+let LV={};try{LV=JSON.parse(localStorage.getItem('dg-gadgets')||'{}')}catch(e){}
+const lv=id=>LV[id]||0;
+const save=()=>{try{localStorage.setItem('dg-gadgets',JSON.stringify(LV))}catch(e){}};
+const $=s=>document.querySelector(s);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const hi=ex=>ex.replace(/\[(.+?)\]/,'<mark>$1</mark>');
+const SPEAK=false;
+let voice=null;
+const pickVoice=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
+if(SPEAK){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}}
+const say=(t,slow)=>{if(!SPEAK)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace('’',"'"));u.lang='en-GB';if(voice)u.voice=voice;u.rate=slow?.65:.9;speechSynthesis.speak(u)}catch(e){}};
+const IC={spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
+slow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></svg>'};
+
+function meter(){const m=W.map(w=>`<i class="l${lv(w.id)}"></i>`).join('');$('#meter').innerHTML=m;$('#mcount').textContent=W.filter(w=>lv(w.id)>=3).length}
+
+/* ---------- learn ---------- */
+let li=0;
+function learn(){
+  const w=W[li];
+  $('#v-learn').innerHTML=`<div class="card"><div class="stage">
+   <button class="scene" id="replay" aria-label="Show the animation again">${svg(w.id,w.en)}</button>
+   <div><div class="topic">${TOP[w.t]}</div><h2 class="ph">${w.en}</h2>
+    <div class="ipa">/${w.ipa}/ <span class="pr">${w.pr}</span></div>
+    <div class="tr">${w.tr}</div>
+    <div class="ex">${hi(w.ex)}</div>
+    ${TIPS[w.id]?`<p class="tip">${TIPS[w.id]}</p>`:''}
+   </div></div>
+   <div class="row" style="margin-top:16px"><button class="btn" id="prev">← Prev</button><button class="btn" id="next">Next →</button><span class="cnt">${li+1} / ${W.length}</span></div>
+  </div>
+  <div class="map">${Object.keys(TOP).map(t=>`<div class="card"><h3>${TOP[t]}</h3><div class="chips">${W.map((x,k)=>x.t===t?`<button class="chip${k===li?' on':''}" data-k="${k}"><span class="dot l${lv(x.id)}"></span>${x.en}</button>`:'').join('')}</div></div>`).join('')}</div>`;
+  $('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);
+  $('#replay').onclick=()=>{const b=$('#replay');b.innerHTML=svg(w.id,w.en)};
+  document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{li=+c.dataset.k;learn();window.scrollTo({top:0,behavior:'smooth'})});
+}
+function go(d){li=(li+d+W.length)%W.length;learn()}
+
+/* ---------- practice ---------- */
+let P=null;
+function startP(){
+  const pick=shuf(W).sort((a,b)=>lv(a.id)-lv(b.id)).slice(0,10);
+  P={q:pick.map(w=>({w,att:0})),total:pick.length,first:0,miss:new Map(),n:0};nextQ();
+}
+function typeFor(it){
+  const b=lv(it.w.id);let pool;
+  if(it.att>0)pool=['scene','ua'];
+  else if(b===0)pool=['scene','ua','listen'];
+  else if(b===1)pool=['gap','listen','scene'].concat(it.w.opp?['opp']:[]);
+  else pool=['type','gap','type'];
+  if(!SPEAK)pool=pool.filter(x=>x!=='listen');
+  return pool[Math.random()*pool.length|0];
+}
+function opts(w,excl=[]){
+  const bad=new Set([w.id,w.syn,...excl].filter(Boolean));
+  const out=[];
+  if(w.opp&&!bad.has(w.opp))out.push(BY[w.opp]);
+  const same=shuf(W.filter(x=>x.t===w.t&&!bad.has(x.id)&&!out.includes(x)));
+  const rest=shuf(W.filter(x=>!bad.has(x.id)&&!same.includes(x)&&!out.includes(x)));
+  for(const x of same.concat(rest)){if(out.length>=3)break;if(x.syn&&out.some(o=>o.id===x.syn))continue;out.push(x)}
+  return shuf([w,...out.slice(0,3)]);
+}
+const norm=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/wi\s*-?\s*fi/g,'wifi').replace(/\bit's\b/g,'it is').replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim();
+function nextQ(){
+  if(!P.q.length)return results();
+  const it=P.q.shift();P.cur=it;P.n++;const w=it.w;const ty=typeFor(it);P.ty=ty;
+  const done=P.total-P.q.length-1;
+  let left='',right='';
+  if(ty==='scene'){left=`<div class="scene">${svg(w.id)}</div>`;right=`<p class="qtxt">What's happening?</p><p class="qhint">Що відбувається на картинці? Обери фразу.</p>`}
+  if(ty==='ua'){left=`<div class="scene">${svg(w.id)}</div>`;right=`<p class="qtxt">«${w.tr}»</p><p class="qhint">Як це сказати англійською?</p>`}
+  if(ty==='listen'){left=`<button class="listen" id="ls" aria-label="Play">${IC.spk}</button><p class="qhint" style="text-align:center">Натисни, щоб послухати ще раз</p>`;right=`<p class="qtxt">Listen and choose</p><p class="qhint">Послухай і обери, що прозвучало.</p>`}
+  if(ty==='gap'){left=`<div class="scene">${svg(w.id)}</div>`;right=`<p class="qtxt">Fill the gap</p><div class="gap">${w.ex.replace(/\[(.+?)\]/,'<mark>_____</mark>')}</div>`}
+  if(ty==='opp'){const o=BY[w.opp];left=`<div class="scene">${svg(o.id)}</div>`;right=`<p class="qtxt">The opposite of «${o.en}» is…</p><p class="qhint">Протилежна дія до цієї картинки.</p>`}
+  if(ty==='type'){left=`<div class="scene">${svg(w.id)}</div>`;right=`<p class="qtxt">«${w.tr}»</p><p class="qhint">Напиши англійською. Підказка показує літери.</p><div class="pat" id="pat"></div>
+   <form id="tf" class="row"><input class="inp" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer"><button class="btn pri" type="submit">Check</button><button class="btn" type="button" id="hint">Hint</button></form>`}
+  const o=ty==='type'?[]:opts(w,ty==='opp'?[w.opp]:[]);
+  $('#v-practice').innerHTML=`<div class="card"><div class="qhead"><span>Word ${Math.min(done+1,P.total)} of ${P.total}${it.att?' · ще раз':''}</span><span>✓ ${P.first}</span></div>
+   <div class="pbar"><i style="width:${done/P.total*100}%"></i></div>
+   <div class="qgrid"><div>${left}</div><div>${right}${o.length?`<div class="opts">${o.map((x,k)=>`<button class="opt" data-id="${x.id}"><kbd>${k+1}</kbd>${x.en}</button>`).join('')}</div>`:''}<div id="fb"></div></div></div></div>`;
+  if(ty==='listen'){say(w.en);$('#ls').onclick=()=>say(w.en)}
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(b.dataset.id===w.id,b));
+  if(ty==='type'){
+    let h=0;const pat=()=>{let c=0;$('#pat').textContent=w.en.split(' ').map(wd=>[...wd].map((ch,j)=>{if(!/[a-z]/i.test(ch))return ch;c++;return j===0||c<=h?ch:'·'}).join('')).join('   ')};
+    pat();
+    $('#hint').onclick=()=>{h++;pat();$('#ti').focus()};
+    $('#tf').onsubmit=e=>{e.preventDefault();const v=norm($('#ti').value);if(!v)return;const ok=v===norm(w.en)||!!(w.syn&&v===norm(BY[w.syn].en));$('#ti').classList.add(ok?'ok':'bad');$('#ti').disabled=true;answer(ok,null)};
+    $('#ti').focus();
+  }
+}
+function answer(ok,btn){
+  const it=P.cur,w=it.w;
+  document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.dataset.id===w.id)b.classList.add('ok')});
+  if(btn&&!ok)btn.classList.add('bad');
+  if(ok){if(it.att===0){P.first++;LV[w.id]=Math.min(3,lv(w.id)+1)}}
+  else{it.att++;LV[w.id]=0;P.miss.set(w.id,(P.miss.get(w.id)||0)+1);P.q.splice(Math.min(2,P.q.length),0,it)}
+  save();meter();say(w.en);
+  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><p><b>${ok?'Correct!':'Not quite.'}</b> ${w.en} — ${w.tr}${ok?'':'<br><small>Це слово повернеться ще раз.</small>'}</p><button class="btn pri" id="nx">Next →</button></div>`;
+  $('#nx').onclick=nextQ;$('#nx').focus();
+}
+function results(){
+  const ms=[...P.miss.keys()].map(id=>BY[id]);
+  const known=W.filter(w=>lv(w.id)>=3).length;
+  const d=new Date();const ds=`${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}`;
+  const txt=`dinglish · Gadgets & buttons (${ds})\nЗ першої спроби: ${P.first} / ${P.total}\n${ms.length?'Помилки: '+ms.map(w=>w.en).join(', '):'Без помилок!'}\nВивчено всього: ${known} / 30`;
+  $('#v-practice').innerHTML=`<div class="card res"><h2>${P.first===P.total?'Perfect round!':'Round complete'}</h2>
+   <div class="big">${P.first} / ${P.total}</div><p>правильно з першої спроби</p>
+   ${ms.length?`<h3>Ще потренувати</h3><div class="mist">${ms.map(w=>`<div><b>${w.en}</b>${w.tr}</div>`).join('')}</div>`:'<p>Жодної помилки — супер!</p>'}
+   <div class="row"><button class="btn pri" id="again">Ще раунд</button><button class="btn" id="copy">Скопіювати для вчителя</button></div><div id="cpw"></div></div>`;
+  $('#again').onclick=startP;
+  $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('#copy').textContent='Скопійовано ✓'}catch(e){$('#cpw').innerHTML='<textarea class="cp" readonly></textarea><p class="tip">Виділи текст і скопіюй вручну.</p>';const t=$('#cpw textarea');t.value=txt;t.select()}};
+}
+
+/* ---------- pairs ---------- */
+let G=null;
+function startG(){
+  const ws=shuf(W).sort((a,b)=>lv(a.id)-lv(b.id)).slice(0,6);
+  const tiles=shuf(ws.flatMap(w=>[{id:w.id,k:'s'},{id:w.id,k:'p'}]));
+  G={sel:null,moves:0,left:6};
+  $('#v-pairs').innerHTML=`<div class="card"><div class="qhead"><span>Знайди пару: картинка + фраза</span><span id="gm">Moves: 0</span></div>
+   <div class="tiles">${tiles.map((t,k)=>`<button class="tile ${t.k}" data-id="${t.id}" data-k="${t.k}" data-n="${k}">${t.k==='s'?svg(t.id,'Picture'):BY[t.id].en}</button>`).join('')}</div>
+   <div id="gend"></div></div>`;
+  document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>tap(b));
+}
+function tap(b){
+  if(b.classList.contains('done')||G.lock)return;
+  if(b.dataset.k==='p')say(b.textContent);
+  if(!G.sel){G.sel=b;b.classList.add('sel');return}
+  if(G.sel===b){b.classList.remove('sel');G.sel=null;return}
+  if(G.sel.dataset.k===b.dataset.k){G.sel.classList.remove('sel');G.sel=b;b.classList.add('sel');return}
+  G.moves++;$('#gm').textContent='Moves: '+G.moves;
+  const a=G.sel;G.sel=null;
+  if(a.dataset.id===b.dataset.id){[a,b].forEach(x=>{x.classList.remove('sel');x.classList.add('done')});say(BY[b.dataset.id].en);if(--G.left===0)$('#gend').innerHTML=`<div class="fb ok"><p><b>All pairs in ${G.moves} moves!</b> Ідеально було б 6.</p><button class="btn pri" id="gn">New round</button></div>`,$('#gn').onclick=startG}
+  else{G.lock=1;[a,b].forEach(x=>{x.classList.remove('sel');x.classList.add('no')});setTimeout(()=>{[a,b].forEach(x=>x.classList.remove('no'));G.lock=0},450)}
+}
+
+/* ---------- router ---------- */
+function route(){
+  const v=['learn','practice','pairs'].includes(location.hash.slice(1))?location.hash.slice(1):'learn';
+  for(const k of ['learn','practice','pairs'])$('#v-'+k).classList.toggle('hide',k!==v);
+  document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
+  if(v==='learn')learn();if(v==='practice'&&!P)startP();if(v==='pairs'&&!G)startG();
+}
+window.addEventListener('hashchange',route);
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  const v=location.hash.slice(1)||'learn';
+  if(v==='learn'){if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)}
+  if(v==='practice'){const o=document.querySelectorAll('.opt:not(:disabled)');const n=+e.key;if(n>=1&&n<=o.length)o[n-1].click()}
+});
+meter();route();
+}
+</script>
+</body>
+</html>
