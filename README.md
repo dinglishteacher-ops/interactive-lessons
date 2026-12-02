@@ -6,6 +6,7 @@ Repository with interactive English lessons.
 
 | Lesson | File |
 |--------|------|
+| Gadgets & buttons | [index-23.html](index-23.html) |
 | Fronting: Director's Cut \| dinglish | [index-22.html](index-22.html) |
 | Homework · Inversion & Fronting · B2+/C1 · dinglish | [index-21.html](index-21.html) |
 | NMT Word Trainer | [index-20.html](index-20.html) |
