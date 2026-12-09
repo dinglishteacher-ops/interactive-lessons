@@ -6,6 +6,7 @@ Repository with interactive English lessons.
 
 | Lesson | File |
 |--------|------|
+| Your people, your days | [Your people your days - dinglish.html](Your%20people%20your%20days%20-%20dinglish.html) |
 | Verb Speed Dating | [index-27.html](index-27.html) |
 | What would you take? — Intermediate Plus 1.3 | [what-would-you-take-1.3.html](what-would-you-take-1.3.html) |
 | Gadgets & buttons | [index-23.html](index-23.html) |
