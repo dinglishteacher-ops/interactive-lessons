@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your people, your days</title>
+<meta name="claude:search" content="An interactive online English revision lesson about relationships, friendship, lifestyle and the four present tenses. A student maps the people in their life on a circle diagram, plays a Taboo-style vocabulary game, fixes real mistakes, judges friendship cases, spins small-talk role-plays, plays a points board quiz and translates sentences. Clean workbook look with concentric circles, raspberry and cobalt colours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a friendly teacher's workbook for a live 1-on-1 or pair speaking lesson
+   IDEA a "people map" — concentric circles from you to strangers; the lesson travels outward from people to days
+   PICTURE the circle map itself, clickable, used as the warm-up
+   COLOUR white / deep ink ground; raspberry = people (Part 1), cobalt = days & tenses (Part 2), sunflower = games & highlights
+   TYPE Sora display + Figtree text
+   LAYOUT title and plan on top, circle beside its prompt panel; sticky section links; one calm column of task cards */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121318);--ink:light-dark(#171a21,#eceef3);--mute:light-dark(#596070,#a3aab8);
+--card:light-dark(#f5f5f8,#1b1d25);--line:light-dark(#e0e2ea,#2d313d);
+--rs:light-dark(#cf2e5b,#ff7096);--rsl:light-dark(#fde6ec,#3a1c26);--rs2:light-dark(#f6b8c9,#6b2c40);--rs3:light-dark(#fbd3de,#4d2230);
+--cb:light-dark(#2d4fd6,#8399ff);--cbl:light-dark(#e6ebff,#1d2447);
+--sun:light-dark(#f4b324,#ffc845);--sunl:light-dark(#fff3d1,#3a3016);
+--ok:light-dark(#0c8a4a,#4ad38a);--okl:light-dark(#e2f6ea,#15301f);--bad:light-dark(#c4262e,#ff6b72);--badl:light-dark(#fde5e6,#3a1a1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Figtree,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5.4vw,50px);letter-spacing:-.02em}
+h2{font-size:clamp(24px,3.2vw,32px);letter-spacing:-.01em}
+h3{font-size:19px;margin:0 0 6px}
+.wrap{max-width:960px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+button{font:600 15.5px Figtree,sans-serif;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--mute)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--cb);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.ok{border-color:var(--ok);background:var(--okl);color:var(--ok)}
+button.bad{border-color:var(--bad);background:var(--badl);color:var(--bad)}
+button.sel{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+input[type=text],textarea{font:16px Figtree,sans-serif;width:100%;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{resize:vertical;min-height:48px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding-bottom:12px}
+.brand{font:800 15px Sora,sans-serif;color:var(--rs)}
+.lead{color:var(--mute);margin:10px 0 18px;max-width:62ch}
+.plan{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.plan li{background:var(--card);border-radius:999px;padding:6px 12px;font-size:14.5px;font-weight:600}
+.plan li span{color:var(--mute);font-weight:500;margin-left:6px;white-space:nowrap}
+.plan .p1{background:var(--rsl);color:var(--rs)}.plan .p2{background:var(--cbl);color:var(--cb)}.plan .p3{background:var(--sunl)}
+.map{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:center;margin-top:26px}
+.map svg{width:100%;max-width:440px;display:block;margin:0 auto}
+.map svg .ring{cursor:pointer;transition:filter .2s}
+.map svg .ring:hover,.map svg .ring.on{filter:brightness(.93) saturate(1.2)}
+.map svg text{font:700 15px Sora,sans-serif;fill:var(--ink);pointer-events:none}
+.map svg .you{fill:#fff;font-size:16px}
+.prompt{background:var(--card);border-radius:20px;padding:clamp(18px,3vw,28px)}
+.prompt .lbl{font:700 14px Sora,sans-serif;color:var(--rs)}
+.prompt .q{font:700 clamp(20px,2.6vw,25px)/1.25 Sora,sans-serif;margin:8px 0 12px;min-height:3.6em}
+.prompt .use{color:var(--mute);font-size:15px;margin:0 0 14px}
+.prompt .use b{color:var(--ink)}
+@media(max-width:700px){.map{grid-template-columns:minmax(0,1fr)}.prompt .q{min-height:0}}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <div class="brand">dinglish</div>
+  <h1>Your people, your days</h1>
+  <p class="lead">Revision of everything from “People”: relationships and friendship phrases, lifestyle words, small talk, likes and dislikes, modifiers and the four present tenses. Lots of speaking, two games and a translation at the end.</p>
+  <ul class="plan">
+   <li>Warm-up<span>5 min</span></li>
+   <li class="p1">Part 1 · People<span>20 min</span></li>
+   <li class="p2">Part 2 · Days &amp; tenses<span>20 min</span></li>
+   <li class="p3">Part 3 · Mix<span>15 min</span></li>
+  </ul>
+  <div class="map" id="warmup">
+   <svg viewBox="0 0 400 400" role="img" aria-label="People map: four circles from you in the centre to strangers outside">
+    <circle class="ring" data-r="3" cx="200" cy="200" r="196" fill="var(--rs3)"/>
+    <circle class="ring" data-r="2" cx="200" cy="200" r="148" fill="var(--rs2)"/>
+    <circle class="ring" data-r="1" cx="200" cy="200" r="100" fill="var(--rs)" opacity=".55"/>
+    <circle class="ring" data-r="0" cx="200" cy="200" r="54" fill="var(--rs)"/>
+    <text x="200" y="30" text-anchor="middle">Strangers</text>
+    <text x="200" y="78" text-anchor="middle">Acquaintances</text>
+    <text x="200" y="126" text-anchor="middle">Friends</text>
+    <text x="200" y="192" text-anchor="middle" class="you">Inner</text>
+    <text x="200" y="211" text-anchor="middle" class="you">circle</text>
+   </svg>
+   <div class="prompt" aria-live="polite">
+    <div class="lbl">Warm-up · map your people</div>
+    <p class="q" id="wq">Click a circle. Answer the question about real people in your life.</p>
+    <p class="use" id="wu">Try to use a phrase from our lessons in every answer.</p>
+    <button class="pri" id="wnext">Another question</button>
+   </div>
+  </div>
+ </div>
+</header>
+
+<style>
+nav{background:var(--bg);border-block:1px solid var(--line);padding:8px max(5vw,16px);z-index:5}
+nav .scroll{display:flex;gap:8px;max-width:960px;margin:0 auto;overflow-x:auto}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:9px 14px;border-radius:999px;background:var(--card)}
+nav a:hover{background:var(--line)}
+@media(min-width:900px){nav{position:sticky;top:0}}
+.part{border-top:1px solid var(--line)}
+.part-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin-bottom:8px}
+.tag{font:700 13px Sora,sans-serif;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.t1{background:var(--rsl);color:var(--rs)}.t2{background:var(--cbl);color:var(--cb)}.t3{background:var(--sunl);color:var(--ink)}
+.task{background:var(--card);border-radius:20px;padding:clamp(16px,3vw,26px);margin:18px 0}
+.task-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;align-items:baseline}
+.time{color:var(--mute);font-size:14px;white-space:nowrap}
+.ins{margin:6px 0 16px;font-weight:500}
+.score{font:700 15px Sora,sans-serif;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+.chips li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:14.5px}
+.ua{color:var(--mute);font-size:15px}
+</style>
+<nav aria-label="Lesson sections"><div class="scroll">
+ <a href="#warmup">Warm-up</a><a href="#taboo">Taboo</a><a href="#particles">Particles</a><a href="#court">Friendship court</a><a href="#tenses">Tenses</a><a href="#fix">Fix it</a><a href="#mods">Modifiers</a><a href="#talk">Small talk</a><a href="#board">Showdown</a><a href="#translate">Translate</a>
+</div></nav>
+
+<style>
+.tb{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.tcard{background:var(--rs);color:#fff;border-radius:22px;padding:24px;display:flex;flex-direction:column;justify-content:center;min-height:260px;position:relative}
+.tcard .w{font:800 clamp(26px,4vw,38px)/1.1 Sora,sans-serif;margin:0 0 14px}
+.tcard .no{font-size:14px;opacity:.85;margin:0 0 6px;font-weight:600}
+.tcard ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tcard li{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:4px 12px;font-weight:600;text-decoration:line-through}
+.tcard.idle{background:var(--rs3);color:var(--ink)}
+.tcard.idle li{border-color:var(--rs);background:transparent}
+.tside{display:flex;flex-direction:column;gap:12px;justify-content:space-between}
+.clock{font:800 clamp(44px,7vw,64px)/1 Sora,sans-serif;font-variant-numeric:tabular-nums}
+.clock.low{color:var(--bad)}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sun);width:100%;transition:width 1s linear}
+.tbtns{display:flex;flex-wrap:wrap;gap:8px}
+.tbtns button{flex:1 1 120px}
+.decks{display:flex;flex-wrap:wrap;gap:6px}
+@media(max-width:700px){.tb{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band part" id="part1">
+ <div class="wrap">
+  <div class="part-h"><span class="tag t1">Part 1</span><h2>People</h2></div>
+  <p class="ua">Фрази про стосунки й дружбу (уроки 1, 3, 4, 10) — спочатку гра, потім дрил і обговорення.</p>
+
+  <div class="task" id="taboo">
+   <div class="task-h"><h3>1. Taboo</h3><span class="time">8 min · game</span></div>
+   <p class="ins">Explain the phrase on the card without saying it or the crossed-out words. Your partner guesses. You have 60 seconds — how many can you get? Then swap roles.</p>
+   <div class="tb">
+    <div class="tcard idle" id="tcard"><p class="no">Press Start to get your first card</p><p class="w" id="tword">Ready?</p><ul id="tban"><li>like</li><li>immediately</li><li>meet</li></ul></div>
+    <div class="tside">
+     <div class="decks" role="group" aria-label="Deck">
+      <button class="sel" data-deck="people">People</button><button data-deck="life">Lifestyle</button><button data-deck="all">Everything</button>
+     </div>
+     <div><div class="clock" id="tclock">1:00</div><div class="bar"><i id="tbar"></i></div></div>
+     <div class="score" id="tscore">Round score: 0 · Best: 0</div>
+     <div class="tbtns">
+      <button class="pri" id="tstart">Start round</button>
+      <button class="ok" id="tgot" disabled>Got it ✓</button>
+      <button id="tskip" disabled>Skip</button>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <div class="task" id="particles">
+   <div class="task-h"><h3>2. Particle puzzle</h3><span class="score" id="pscore">0 / 12</span></div>
+   <p class="ins">Choose the missing word. Then say the sentence again about someone you know.</p>
+   <div id="plist"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.qi{padding:12px 0;border-top:1px solid var(--line)}
+.qi:first-child{border-top:0}
+.qi p{margin:0 0 8px}
+.gap{display:inline-block;min-width:60px;border-bottom:2px solid var(--mute);margin:0 3px;text-align:center;font-weight:700}
+.gap.ok{color:var(--ok);border-color:var(--ok)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.fb{margin:8px 0 0;font-size:15px;color:var(--mute)}
+.fb b{color:var(--ink)}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.case{background:var(--bg);border-radius:16px;padding:16px;border:2px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.case .n{font:700 13px Sora,sans-serif;color:var(--rs)}
+.case p{margin:0}
+.case .opts button{flex:1 1 auto;font-size:15px}
+.phr{background:var(--rsl);border-radius:14px;padding:12px 16px;margin:0 0 16px;font-size:15.5px}
+@media(max-width:700px){.cases{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <div class="task" id="court">
+   <div class="task-h"><h3>3. Friendship court</h3><span class="time">7 min · discussion</span></div>
+   <p class="ins">You are the judge. Read each case, choose your verdict and defend it. Your partner argues the other side. Use at least two phrases from the case card.</p>
+   <div class="phr"><b>Say it like this:</b> In my opinion, she’s… · I see your point, but… · It sounds like he’s been… · To be fair, … · My verdict is…</div>
+   <div class="cases" id="cases"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+details.gr{border:2px solid var(--line);border-radius:16px;padding:4px 18px;margin:0 0 18px;background:var(--bg)}
+details.gr summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+.gwrap{overflow-x:auto}
+.gr table{border-collapse:collapse;width:100%;min-width:560px;margin:6px 0 14px;font-size:15px}
+.gr td,.gr th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:start;vertical-align:top}
+.gr th{font-family:Sora,sans-serif;font-size:14px;color:var(--cb)}
+.gr em{color:var(--mute)}
+.note{background:var(--cbl);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:15.5px}
+</style>
+<section class="band part" id="part2">
+ <div class="wrap">
+  <div class="part-h"><span class="tag t2">Part 2</span><h2>Days &amp; tenses</h2></div>
+  <p class="ua">Лайфстайл-лексика, likes &amp; dislikes, модифікатори, small talk і чотири теперішні часи (уроки 2, 5, 6, 8, 9).</p>
+
+  <div class="task" id="tenses">
+   <div class="task-h"><h3>4. Tense detective</h3><span class="score" id="dscore">0 / 14</span></div>
+   <details class="gr"><summary>Шпаргалка: чотири теперішні часи</summary>
+    <div class="gwrap"><table>
+     <tr><th>Час</th><th>Коли вживаємо</th><th>Маркери</th><th>Приклад</th></tr>
+     <tr><td><b>Present Simple</b><br>V / V-s</td><td>звички, розклад, факти, загальні думки</td><td>always, usually, every day</td><td><em>She sticks to her routine.</em></td></tr>
+     <tr><td><b>Present Continuous</b><br>am/is/are + V-ing</td><td>зараз; тимчасово; точні плани; дратівливі звички з always</td><td>now, this week, at the moment</td><td><em>He’s always complaining!</em></td></tr>
+     <tr><td><b>Present Perfect</b><br>have/has + V3</td><td>досвід, результат, щойно; стан до тепер (for/since)</td><td>ever, never, just, already, yet, for, since</td><td><em>We’ve known each other since school.</em></td></tr>
+     <tr><td><b>Present Perfect Continuous</b><br>have/has been + V-ing</td><td>процес від минулого до тепер; «останнім часом»</td><td>for, since, lately, recently, how long</td><td><em>I’ve been cutting down on coffee lately.</em></td></tr>
+    </table></div>
+    <p class="note"><b>State verbs</b> (know, like, love, hate, want, need, prefer, believe, understand, look up to у значенні «поважати») не вживаємо в Continuous: <em>I’ve known him for years</em>, не <em>I’ve been knowing</em>.</p>
+   </details>
+   <p class="ins">Choose the correct form. Read the explanation if you get it wrong.</p>
+   <div id="dlist"></div>
+  </div>
+
+  <div class="task" id="fix">
+   <div class="task-h"><h3>5. Fix it: real mistakes</h3><span class="time">5 min</span></div>
+   <p class="ins">These mistakes come from your homework on our board. Rewrite each sentence correctly, then press Check.</p>
+   <div id="flist"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.mod{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.mout{background:var(--cb);color:#fff;border-radius:20px;padding:22px 24px;font:700 clamp(21px,3vw,28px)/1.3 Sora,sans-serif}
+.mout b{background:var(--sun);color:#171a21;padding:0 8px;border-radius:8px;white-space:nowrap}
+.scale{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;font-size:14px;color:var(--mute);text-align:center}
+input[type=range]{width:100%;accent-color:var(--cb);min-height:44px}
+.talk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.slot{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:16px;min-height:120px}
+.slot .k{font:700 13px Sora,sans-serif;color:var(--cb)}
+.slot p{font:700 19px/1.3 Sora,sans-serif;margin:6px 0 0}
+.slot.m .k{color:var(--rs)}
+.pb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.pb div{background:var(--bg);border-radius:14px;padding:12px 14px;font-size:15px}
+.pb b{display:block;font-family:Sora,sans-serif;font-size:14px;margin-bottom:4px}
+.trap{background:var(--sunl);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:15.5px}
+@media(max-width:700px){.talk,.pb{grid-template-columns:minmax(0,1fr)}.scale{font-size:13px}}
+</style>
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <div class="task" id="mods">
+   <div class="task-h"><h3>6. Modifier ladder</h3><span class="time">4 min · speaking</span></div>
+   <p class="ins">Choose a statement and move the slider until the sentence is true for you. Say it and add a reason with “because…”. Then ask your partner: “What about you?”</p>
+   <div class="opts" id="mstat" role="group" aria-label="Statements"></div>
+   <div class="mod" style="margin-top:14px">
+    <div class="mout" id="mout"></div>
+    <div><input type="range" id="mr" min="0" max="5" value="2" aria-label="How true is it"><div class="scale"><span>not very</span><span>a bit</span><span>fairly</span><span>quite</span><span>very</span><span>extremely</span></div></div>
+   </div>
+   <p class="ua" style="margin:12px 0 0">Пам’ятай порядок: <b>quite a</b> busy job, але <b>a fairly / pretty</b> busy job. <b>A bit</b> — зазвичай із «негативними» прикметниками: a bit stressful.</p>
+  </div>
+
+  <div class="task" id="talk">
+   <div class="task-h"><h3>7. Small-talk roulette</h3><span class="time">5 min · role-play</span></div>
+   <p class="ins">Spin. Act out the situation with your partner: start the conversation, keep it going for at least six lines and end it politely. Complete your secret mission without your partner noticing.</p>
+   <div class="talk">
+    <div class="slot"><div class="k">Situation</div><p id="sit">You’re waiting in a long queue at Nova Poshta.</p></div>
+    <div class="slot m"><div class="k">Your secret mission</div><p id="mis">Find out what your partner has been doing lately.</p></div>
+   </div>
+   <div class="tbtns" style="margin-top:12px"><button class="pri" id="spin">Spin again</button></div>
+   <div class="pb">
+    <div><b>Start</b>Excuse me, is anyone sitting here? · Do you mind if I…? · Lovely day, isn’t it? · Have you been here before? · Do you know if there’s a … near here?</div>
+    <div><b>Keep it going</b>Really? · How about you? · What about you? · By the way, I’m… · Nice to meet you. · Help yourself. · Be my guest.</div>
+    <div><b>End</b>I’ve got to go. · I’d better get going. · Nice talking to you. · Have a nice weekend! — You too! · Safe journey!</div>
+   </div>
+   <div class="trap"><b>Пастка:</b> на «Do you mind if…?» відповідь <b>Not at all</b> / <b>Go ahead</b> означає «так, будь ласка». <b>Yes</b> — «я проти».</div>
+  </div>
+ </div>
+</section>
+
+<style>
+.sb{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.pl{flex:1 1 200px;display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:16px;padding:10px 14px;border:2px solid var(--line)}
+.pl input{border:0;padding:4px 0;font-weight:700;background:transparent}
+.pl .pts{font:800 28px Sora,sans-serif;font-variant-numeric:tabular-nums;margin-left:auto}
+.pl.a{border-color:var(--rs)}.pl.b{border-color:var(--cb)}
+.bscroll{overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(96px,1fr));gap:8px;min-width:520px}
+.grid .cat{font:700 13.5px/1.25 Sora,sans-serif;text-align:center;padding:8px 4px;display:flex;align-items:end;justify-content:center;min-height:52px}
+.grid button.tile{font:800 22px Sora,sans-serif;min-height:68px;background:var(--sun);border-color:var(--sun);color:#171a21;border-radius:14px}
+.grid button.tile:hover{filter:brightness(1.05)}
+.grid button.tile.done{background:var(--card);border-color:var(--line);color:var(--mute);font-size:15px}
+.ov{position:fixed;inset:0;background:rgba(10,12,18,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.ov.show{display:flex}
+.modal{background:var(--bg);color:var(--ink);border-radius:22px;max-width:620px;width:100%;padding:clamp(18px,4vw,30px);max-height:90vh;overflow:auto}
+.modal .mc{font:700 14px Sora,sans-serif;color:var(--cb)}
+.modal .mq{font:700 clamp(20px,3vw,26px)/1.3 Sora,sans-serif;margin:10px 0 14px}
+.modal .ma{background:var(--okl);border-radius:12px;padding:12px 14px;margin:0 0 14px;display:none}
+.modal .ma.show{display:block}
+.modal .dbl{display:none;background:var(--sun);color:#171a21;font:800 14px Sora,sans-serif;padding:4px 10px;border-radius:999px;margin-left:8px}
+.modal .dbl.show{display:inline-block}
+.mbtns{display:flex;flex-wrap:wrap;gap:8px}
+.mbtns button{flex:1 1 140px}
+</style>
+<section class="band part" id="part3">
+ <div class="wrap">
+  <div class="part-h"><span class="tag t3">Part 3</span><h2>Mix</h2></div>
+  <p class="ua">Усе разом: гра на бали й переклад як фінальне завдання.</p>
+
+  <div class="task" id="board">
+   <div class="task-h"><h3>8. Revision showdown</h3><span class="time">8 min · game</span></div>
+   <p class="ins">Take turns. Choose a category and a value, answer the question, then reveal the answer. The teacher decides who gets the points. One tile is worth double — good luck!</p>
+   <div class="sb">
+    <div class="pl a"><input type="text" id="na" value="Student" aria-label="Player 1 name"><span class="pts" id="sa">0</span></div>
+    <div class="pl b"><input type="text" id="nb" value="Teacher" aria-label="Player 2 name"><span class="pts" id="sbp">0</span></div>
+    <button id="breset">Reset board</button>
+   </div>
+   <div class="bscroll"><div class="grid" id="grid"></div></div>
+  </div>
+
+  <div class="task" id="translate">
+   <div class="task-h"><h3>9. Translate into English</h3><span class="time">7 min</span></div>
+   <p class="ins">Translate the sentences. Think about the tense first, then about the phrase. Press “Show answer” to compare — other correct versions are possible.</p>
+   <div id="tlist"></div>
+   <div class="tbtns" style="margin-top:18px"><button class="pri" id="copy">Copy my answers for the teacher</button></div>
+   <p class="ua" id="copymsg" style="margin:10px 0 0"></p>
+   <textarea id="copybox" rows="6" style="display:none;margin-top:10px" aria-label="Your answers"></textarea>
+  </div>
+ </div>
+</section>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mq">
+ <div class="modal">
+  <div class="mc" id="mc"></div><span class="dbl" id="mdbl">Double points!</span>
+  <p class="mq" id="mq"></p>
+  <div class="ma" id="ma"></div>
+  <div class="mbtns">
+   <button class="pri" id="mshow">Show answer</button>
+   <button id="mga">Points to Student</button>
+   <button id="mgb">Points to Teacher</button>
+   <button id="mnone">Nobody</button>
+  </div>
+ </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const KEY='dinglish-people-revision-v1';
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){saved={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
+
+/* ---------- warm-up ---------- */
+const RINGS=[
+ {n:'Inner circle',q:['Who is in your inner circle? What did you bond over?','Who do you confide in? Is it easy for you to open up?','Who has always had your back — through thick and thin?','Who in your family do you take after? In what way?','Who do you sometimes take for granted?'],u:'confide in · bond over · have sb’s back · take after · take sb for granted'},
+ {n:'Friends',q:['Tell me about a friend you hit it off with immediately.','Who do you get on well with but don’t see often? How do you keep in touch?','Have you ever fallen out with a friend? How did you make up?','Which friendship of yours is low-maintenance?','Who do you look up to among your friends? Why?'],u:'hit it off · get on well with · keep in touch · fall out · make up · low-maintenance'},
+ {n:'Acquaintances',q:['Who are you on good terms with at work, but would never call at 3 a.m.?','Who have you drifted apart from? Why did it happen?','Is there an old friend you’d like to reach out to? What would you write?','Who did you lose touch with after school or university?'],u:'be on good terms with · drift apart · reach out · lose touch with · drop sb a line'},
+ {n:'Strangers',q:['When did you last talk to a stranger? Who started the conversation?','Would you sit on a “Happy to chat” bench? Why / why not?','What topics are OK with strangers? What topics are not?','What’s the most awkward small-talk moment you remember?'],u:'Is anyone sitting here? · awkward · step out of your comfort zone'}
+];
+let cur=0;const used=RINGS.map(()=>[]);
+const ask=r=>{cur=r;const R=RINGS[r];let pool=R.q.map((_,i)=>i).filter(i=>!used[r].includes(i));if(!pool.length){used[r]=[];pool=R.q.map((_,i)=>i)}const i=pool[Math.floor(Math.random()*pool.length)];used[r].push(i);
+ $('#wq').textContent=R.q[i];$('#wu').innerHTML='<b>'+esc(R.n)+':</b> '+esc(R.u);
+ document.querySelectorAll('.ring').forEach(c=>c.classList.toggle('on',+c.dataset.r===r))};
+document.querySelectorAll('.ring').forEach(c=>c.addEventListener('click',()=>ask(+c.dataset.r)));
+$('#wnext').addEventListener('click',()=>ask(cur));
+
+/* ---------- taboo ---------- */
+const DECK={people:[
+ ['hit it off (with sb)',['like','immediately','meet']],['fall out (with sb)',['argue','fight','friend']],['drift apart',['slowly','close','distance']],
+ ['take after sb',['similar','parent','look']],['look up to sb',['respect','admire','model']],['a fair-weather friend',['good','bad','times']],
+ ['confide in sb',['secret','tell','trust']],['have sb’s back',['support','help','protect']],['an acquaintance',['know','friend','well']],
+ ['inner circle',['close','people','five']],['make up (with sb)',['argument','friends','again']],['catch up (with sb)',['news','meet','talk']],
+ ['low-maintenance',['effort','easy','friendship']],['drop sb a line',['write','message','text']],['the spitting image of',['look','same','copy']],
+ ['take sb for granted',['value','appreciate','always']],['step out of your comfort zone',['new','scary','difficult']],['a sense of belonging',['group','accepted','part']],
+ ['reach out (to sb)',['contact','help','call']],['awkward',['uncomfortable','embarrassing','silence']],['mutual',['both','same','equal']],
+ ['one-sided',['one','person','only']],['through thick and thin',['good','bad','always']],['be a role model',['example','follow','admire']]],
+life:[
+ ['a night owl',['night','late','sleep']],['an early bird',['morning','early','wake']],['a homebody',['home','stay','parties']],
+ ['burn out',['tired','work','energy']],['unwind',['relax','rest','stress']],['hectic',['busy','crazy','time']],
+ ['laid-back',['calm','relaxed','stress']],['sedentary',['sit','sport','move']],['be on the go',['busy','move','stop']],
+ ['stick to a routine',['same','every','plan']],['take up (a hobby)',['start','new','begin']],['cut down on',['less','reduce','eat']],
+ ['make time for',['busy','time','find']],['work-life balance',['work','life','free']],['I can’t stand…',['hate','like','not']],
+ ['I don’t mind…',['OK','problem','like']],['be keen on',['like','interested','love']],['a surge',['increase','sudden','big']],
+ ['mimic',['copy','imitate','same']],['an outlet',['feelings','express','emotions']]]};
+DECK.all=DECK.people.concat(DECK.life);
+let deck='people',pile=[],tScore=0,tBest=0,tLeft=60,tId=null,card=null;
+const tShow=()=>{if(!pile.length)pile=shuffle(DECK[deck]);card=pile.pop();$('#tword').textContent=card[0];$('#tban').innerHTML=card[1].map(w=>'<li>'+esc(w)+'</li>').join('')};
+const tUpd=()=>{const m=Math.floor(tLeft/60),s=tLeft%60;$('#tclock').textContent=m+':'+String(s).padStart(2,'0');$('#tclock').classList.toggle('low',tLeft<=10);$('#tbar').style.width=(tLeft/60*100)+'%';$('#tscore').textContent='Round score: '+tScore+' · Best: '+tBest};
+const tStop=()=>{clearInterval(tId);tId=null;$('#tgot').disabled=true;$('#tskip').disabled=true;$('#tstart').disabled=false;$('#tstart').textContent='Next round (swap!)';$('#tcard').classList.add('idle');$('#tcard .no').textContent='Time’s up! Swap roles.';tBest=Math.max(tBest,tScore);tUpd()};
+$('#tstart').addEventListener('click',()=>{tScore=0;tLeft=60;$('#tcard').classList.remove('idle');$('#tcard .no').textContent='Explain without saying:';$('#tgot').disabled=false;$('#tskip').disabled=false;$('#tstart').disabled=true;tShow();tUpd();
+ tId=setInterval(()=>{tLeft--;tUpd();if(tLeft<=0)tStop()},1000)});
+$('#tgot').addEventListener('click',()=>{tScore++;tUpd();tShow()});
+$('#tskip').addEventListener('click',()=>tShow());
+document.querySelectorAll('[data-deck]').forEach(b=>b.addEventListener('click',()=>{deck=b.dataset.deck;pile=[];document.querySelectorAll('[data-deck]').forEach(x=>x.classList.toggle('sel',x===b))}));
+
+/* ---------- particles ---------- */
+const PART=[
+ ['Dana and I bonded ___ our terrible taste in music.','over',['over','in','after']],
+ ['My daughter takes ___ my mother — they’re very similar.','after',['up','after','over']],
+ ['We hit it ___ at our very first meeting.','off',['off','up','out']],
+ ['I fell ___ my sister last year, but we’re fine now.','out with',['out with','apart','up with']],
+ ['After an argument we always make ___ quickly.','up',['out','up','off']],
+ ['A lot of school friends drift ___ after graduation.','apart',['apart','out','off']],
+ ['It’s hard for me to open ___ to new people.','up',['in','out','up']],
+ ['I never confide ___ my colleagues.','in',['to','in','with']],
+ ['My husband always stands ___ me.','by',['by','up','for']],
+ ['I’ve always looked ___ my grandma.','up to',['up to','after','for']],
+ ['Let’s meet for coffee and catch ___!','up',['on','up','over']],
+ ['If you feel lonely, reach ___ to an old friend.','out',['up','over','out']]];
+let pOk=0;
+$('#plist').innerHTML=PART.map((p,i)=>'<div class="qi"><p>'+(i+1)+'. '+esc(p[0]).replace('___','<span class="gap" id="pg'+i+'">&nbsp;</span>')+'</p><div class="opts">'+p[2].map(o=>'<button data-p="'+i+'" data-o="'+esc(o)+'">'+esc(o)+'</button>').join('')+'</div></div>').join('');
+$('#plist').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;const i=+b.dataset.p,p=PART[i],box=b.parentElement;if(box.dataset.done)return;
+ if(b.dataset.o===p[1]){b.className='ok';box.dataset.done=1;const g=$('#pg'+i);g.textContent=p[1];g.classList.add('ok');if(!box.dataset.miss)pOk++;$('#pscore').textContent=pOk+' / '+PART.length}else{b.className='bad';box.dataset.miss=1}});
+
+/* ---------- court ---------- */
+const CASES=[
+ ['Ira and Olha haven’t talked for eight months. When they finally meet, they talk for five hours as if nothing has happened.',['They’ve drifted apart','It’s a low-maintenance friendship'],'pick up where you left off · keep in touch · drift apart · low-maintenance'],
+ ['Max only texts you when he needs your notes or a lift to the airport. He never asks how you are.',['Fair-weather friend','One-sided friendship','He’s just busy'],'take sb for granted · one-sided · mutual · fair-weather friend'],
+ ['A colleague covered for you when you were late, but you’ve never had coffee together.',['Just an acquaintance','A real friend'],'have sb’s back · be on good terms with · acquaintance'],
+ ['Your best friend told your secret to her husband “because we share everything”.',['Guilty','Not guilty'],'confide in · trust · betray · make up'],
+ ['A friend has cancelled your birthday dinner twice because of work. She says she’s close to burning out.',['Guilty','Not guilty'],'make time for · burn out · work-life balance · hectic'],
+ ['Your neighbour has said hello to you every day for three years, but you still don’t know his name.',['That’s awkward','Totally normal'],'acquaintance · stranger · awkward · step out of your comfort zone']];
+$('#cases').innerHTML=CASES.map((c,i)=>'<div class="case"><div class="n">Case '+(i+1)+'</div><p>'+esc(c[0])+'</p><div class="opts" data-c="'+i+'">'+c[1].map((v,j)=>'<button data-v="'+j+'"'+(saved['c'+i]===j?' class="sel"':'')+'>'+esc(v)+'</button>').join('')+'</div><ul class="chips">'+c[2].split(' · ').map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul></div>').join('');
+$('#cases').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;const box=b.parentElement;box.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));saved['c'+box.dataset.c]=+b.dataset.v;save()});
+
+/* ---------- tense detective ---------- */
+const DET=[
+ ['My sister ___ to her routine — she gets up at six every single day.',['sticks','is sticking','has been sticking'],0,'Present Simple: звичка, яка повторюється (every day).'],
+ ['Look! Dad ___ in the garden with a book.',['unwinds','is unwinding','has unwound'],1,'Present Continuous: дія відбувається просто зараз (Look!).'],
+ ['I ___ on coffee lately, and I sleep much better.',['cut down','am cutting down','have been cutting down'],2,'Present Perfect Continuous: процес «останнім часом» (lately), який триває досі.'],
+ ['She ___ yoga three times in her life, but she always gives up.',['takes up','has taken up','has been taking up'],1,'Present Perfect: досвід, кількість разів (three times).'],
+ ['We ___ each other since school.',['know','have been knowing','have known'],2,'know — state verb, тому не Continuous. Стан від минулого до тепер → Present Perfect.'],
+ ['He ___ about his hectic job! It drives me crazy.',['always complains','is always complaining','has always complained'],1,'always + Present Continuous = дратівлива звичка.'],
+ ['How long ___ English?',['are you learning','do you learn','have you been learning'],2,'How long + процес до тепер → Present Perfect Continuous.'],
+ ['I ___ my school friends for ages.',['don’t see','haven’t seen','am not seeing'],1,'for ages + результат до тепер → Present Perfect.'],
+ ['The train to Lviv ___ at 7:15 tomorrow morning.',['leaves','has left','has been leaving'],0,'Розклад (trains, timetables) → Present Simple навіть про майбутнє.'],
+ ['This week I ___ from home because the office is closed.',['work','am working','have worked'],1,'Тимчасова ситуація (this week) → Present Continuous.'],
+ ['I’m exhausted. I ___ on the go since 7 a.m.',['am','have been','have been being'],1,'be — state verb: since 7 a.m. → Present Perfect (have been).'],
+ ['I ___ dropped Olena a line to say happy birthday.',['have just','just have','am just'],0,'just стоїть між have і V3: I have just dropped…'],
+ ['Night owls usually ___ more productive in the evening.',['are feeling','feel','have felt'],1,'Загальна правда / факт → Present Simple.'],
+ ['Sorry, I can’t talk now — I ___ with an old friend.',['catch up','have caught up','am catching up'],2,'Зараз, у момент мовлення → Present Continuous.']];
+let dOk=0;
+$('#dlist').innerHTML=DET.map((d,i)=>'<div class="qi"><p>'+(i+1)+'. '+esc(d[0]).replace('___','<span class="gap" id="dg'+i+'">&nbsp;</span>')+'</p><div class="opts">'+d[1].map((o,j)=>'<button data-d="'+i+'" data-j="'+j+'">'+esc(o)+'</button>').join('')+'</div><p class="fb" id="df'+i+'" hidden></p></div>').join('');
+$('#dlist').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;const i=+b.dataset.d,d=DET[i],box=b.parentElement;if(box.dataset.done)return;const f=$('#df'+i);
+ if(+b.dataset.j===d[2]){b.className='ok';box.dataset.done=1;const g=$('#dg'+i);g.textContent=d[1][d[2]];g.classList.add('ok');if(!box.dataset.miss)dOk++;$('#dscore').textContent=dOk+' / '+DET.length;f.innerHTML='<b>✓</b> '+esc(d[3]);f.hidden=false}
+ else{b.className='bad';box.dataset.miss=1;f.innerHTML='<b>Not quite.</b> '+esc(d[3]);f.hidden=false}});
+
+/* ---------- fix it ---------- */
+const FIX=[
+ ['My husband always stand by me.',['My husband always stands by me.'],'he/she/it → V-s.'],
+ ['Does Emma’s colleagues are friendly?',['Are Emma’s colleagues friendly?'],'З to be допоміжне do/does не потрібне.'],
+ ['I’m looking up to my grandparents because they can make anyone laugh.',['I look up to my grandparents because they can make anyone laugh.'],'look up to = поважати — стан, не процес.'],
+ ['She is always win, unfortunately.',['She always wins, unfortunately.'],'Факт/звичка → Present Simple: always wins.'],
+ ['She doesn’t know it, but I don’t work this week.',['She doesn’t know it, but I’m not working this week.','She doesn’t know it, but I am not working this week.'],'Тимчасово (this week) → Present Continuous.'],
+ ['Dad has not dancing since he was in high school.',['Dad hasn’t danced since he was in high school.','Dad has not danced since he was in high school.'],'Present Perfect: have/has + V3 (danced).'],
+ ['What she has been doing all these years?',['What has she been doing all these years?'],'У питанні допоміжне дієслово йде перед підметом.'],
+ ['Fortunately, I don’t have a fair-weather friends.',['Fortunately, I don’t have any fair-weather friends.','Fortunately, I don’t have a fair-weather friend.'],'a + однина або any + множина.'],
+ ['She lives in Poland and we always picked up where we left off.',['She lives in Poland and we always pick up where we left off.'],'Загальна ситуація зараз → Present Simple: we always pick up.'],
+ ['It snows very hard and the roads will soon be white.',['It’s snowing very hard and the roads will soon be white.','It is snowing very hard and the roads will soon be white.'],'Відбувається зараз → Present Continuous.']];
+const norm=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[.!?,]/g,'').replace(/\s+/g,' ').trim();
+$('#flist').innerHTML=FIX.map((f,i)=>'<div class="qi"><p><s style="color:var(--bad)">'+esc(f[0])+'</s></p><div style="display:flex;gap:8px;flex-wrap:wrap"><input type="text" id="fx'+i+'" style="flex:1 1 260px" aria-label="Corrected sentence '+(i+1)+'" value="'+esc(saved['fx'+i]||'')+'"><button data-f="'+i+'">Check</button></div><p class="fb" id="ff'+i+'" hidden></p></div>').join('');
+$('#flist').addEventListener('input',e=>{if(e.target.id&&e.target.id.startsWith('fx')){saved[e.target.id]=e.target.value;save()}});
+$('#flist').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b)return;const i=+b.dataset.f,f=FIX[i],v=$('#fx'+i).value,fb=$('#ff'+i);
+ const good=f[1].some(a=>norm(a)===norm(v));b.className=good?'ok':(v.trim()?'bad':'');fb.innerHTML=(good?'<b>✓ Correct!</b> ':'<b>Model:</b> '+esc(f[1][0])+' · ')+esc(f[2]);fb.hidden=false});
+
+/* ---------- modifiers ---------- */
+const MS=[['My lifestyle is','hectic'],['My job is','stressful'],['My weekends are','laid-back'],['My lifestyle is','sedentary'],['I eat','healthy food',1],['Kyiv is','expensive'],['My work-life balance is','good'],['I’m','sociable'],['Small talk with strangers is','awkward']];
+const MW=['not very','a bit','fairly','quite','very','extremely'];
+let mi=0;
+$('#mstat').innerHTML=MS.map((m,i)=>'<button data-m="'+i+'"'+(i===0?' class="sel"':'')+'>'+esc(m[0]+' '+m[1])+'</button>').join('');
+const mDraw=()=>{const m=MS[mi],w=MW[+$('#mr').value];let s;
+ if(m[2]){s=w==='quite'?'I eat quite <b>healthy</b> food':(w==='not very'?'I don’t eat <b>very healthy</b> food':'I eat <b>'+w+' healthy</b> food')}
+ else{s=esc(m[0])+' <b>'+w+' '+esc(m[1])+'</b>'}
+ $('#mout').innerHTML=s+' because…'};
+$('#mstat').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;mi=+b.dataset.m;document.querySelectorAll('#mstat button').forEach(x=>x.classList.toggle('sel',x===b));mDraw()});
+$('#mr').addEventListener('input',mDraw);mDraw();
+
+/* ---------- small talk ---------- */
+const SIT=['You’re in a lift with a neighbour you don’t know.','You’re waiting in a long queue at Nova Poshta.','You’re on a 7-hour train from Kyiv to Lviv.','You’re at a friend’s party and you don’t know anyone.','Someone at the gym is using the machine you need.','You’re sitting alone on a “Happy to chat” bench in the park.','You’re at a café and the only free seat is at someone else’s table.','You’re waiting for a job interview next to another candidate.'];
+const MIS=['Find out what your partner has been doing lately.','Find out one thing your partner can’t stand.','Use “Do you mind if…?” and get a “Not at all”.','Find out if your partner is an early bird or a night owl.','Find out how long your partner has lived in their city.','Find out what your partner is really into these days.','Find out one thing your partner has never done.','Use “By the way, I’m…” and “I’ve got to go”.'];
+let si=-1,mj=-1;const pick=(n,old)=>{let k;do{k=Math.floor(Math.random()*n)}while(n>1&&k===old);return k};
+$('#spin').addEventListener('click',()=>{si=pick(SIT.length,si);mj=pick(MIS.length,mj);$('#sit').textContent=SIT[si];$('#mis').textContent=MIS[mj]});
+
+/* ---------- showdown ---------- */
+const CATS=[
+ ['Friendship',[
+  ['A friend who disappears when you have problems is a ___ friend.','a fair-weather friend'],
+  ['Finish: “We don’t talk for months, but when we meet, we pick up…”','…where we left off.'],
+  ['What’s the difference between “fall out” and “make up”? Give an example.','fall out = посваритися; make up = помиритися. We fell out over money, but we made up a week later.'],
+  ['Say it in English: «Мої батьки завжди мене підтримують, і в радості, і в біді.»','My parents always stand by me / have my back, through thick and thin.']]],
+ ['Lifestyle',[
+  ['The opposite of an early bird?','a night owl'],
+  ['A lifestyle where you sit most of the day is…','sedentary'],
+  ['Name three things you’d like to cut down on and one thing you’d like to take up.','Open answer — e.g. I’d like to cut down on sugar… and take up swimming.'],
+  ['Explain the difference between “unwind” and “burn out” with your own examples.','unwind = розслабитися після стресу; burn out = вигоріти, бо працюєш забагато без відпочинку.']]],
+ ['Tenses',[
+  ['He ___ (always / lose) his keys! It’s so annoying.','He’s always losing his keys!'],
+  ['Correct the mistake: “I am knowing him for five years.”','I’ve known him for five years.'],
+  ['for or since? ___ Monday · ___ ages · ___ I was ten · ___ two hours','since Monday · for ages · since I was ten · for two hours'],
+  ['Make a question: how long / you / wait / here? Then answer it.','How long have you been waiting here?']]],
+ ['Small talk',[
+  ['“Do you mind if I sit here?” — You agree. What do you say?','Not at all. / Go ahead. / Be my guest.'],
+  ['Finish the question: “Lovely day, ___?”','isn’t it?'],
+  ['Give two polite ways to end a conversation.','I’ve got to go. · I’d better get going. · Nice talking to you. · I won’t keep you.'],
+  ['You’re in a queue at Nova Poshta. Start a conversation and keep it going for four lines.','Open answer — the teacher decides.']]],
+ ['Likes & AI',[
+  ['Put in order from 😍 to 🤢: not keen on · can’t stand · love · don’t mind · fond of','love → fond of → don’t mind → not keen on → can’t stand'],
+  ['I’m really into ___ (listen) to podcasts.','listening — після be into / keen on / fond of / can’t stand → V-ing'],
+  ['A sudden big increase in something = a s____. To copy how someone talks = to m____.','a surge · to mimic'],
+  ['What is a “parasocial” relationship? Give an example. Is it healthy?','A one-sided connection with a famous person, a character or an AI that doesn’t know you — e.g. fans and a streamer.']]]];
+const VAL=[100,200,300,400];
+let st={a:0,b:0,done:[],dbl:Math.floor(Math.random()*20)};
+try{const s=JSON.parse(localStorage.getItem(KEY+'-board')||'null');if(s&&Array.isArray(s.done))st=s}catch(e){}
+const bSave=()=>{try{localStorage.setItem(KEY+'-board',JSON.stringify(st))}catch(e){}};
+const bDraw=()=>{let h=CATS.map(c=>'<div class="cat">'+esc(c[0])+'</div>').join('');
+ for(let r=0;r<4;r++)for(let c=0;c<5;c++){const k=c*4+r,dn=st.done.includes(k);h+='<button class="tile'+(dn?' done':'')+'" data-k="'+k+'"'+(dn?' aria-label="Used"':'')+'>'+(dn?'✓':VAL[r])+'</button>'}
+ $('#grid').innerHTML=h;$('#sa').textContent=st.a;$('#sbp').textContent=st.b;
+ $('#mga').textContent='Points to '+($('#na').value||'Player 1');$('#mgb').textContent='Points to '+($('#nb').value||'Player 2')};
+let open=-1;
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=+b.dataset.k;if(st.done.includes(k))return;open=k;const c=Math.floor(k/4),r=k%4;
+ $('#mc').textContent=CATS[c][0]+' · '+(VAL[r]*(k===st.dbl?2:1));$('#mdbl').classList.toggle('show',k===st.dbl);$('#mq').textContent=CATS[c][1][r][0];$('#ma').textContent=CATS[c][1][r][1];$('#ma').classList.remove('show');
+ $('#ov').classList.add('show');$('#mshow').focus()});
+const close=who=>{if(open<0)return;const pts=VAL[open%4]*(open===st.dbl?2:1);if(who)st[who]+=pts;st.done.push(open);open=-1;$('#ov').classList.remove('show');bSave();bDraw()};
+$('#mshow').addEventListener('click',()=>$('#ma').classList.add('show'));
+$('#mga').addEventListener('click',()=>close('a'));$('#mgb').addEventListener('click',()=>close('b'));$('#mnone').addEventListener('click',()=>close(null));
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov'){$('#ov').classList.remove('show');open=-1}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open>=0){$('#ov').classList.remove('show');open=-1}});
+$('#breset').addEventListener('click',()=>{st={a:0,b:0,done:[],dbl:Math.floor(Math.random()*20)};bSave();bDraw()});
+['#na','#nb'].forEach(id=>$(id).addEventListener('input',bDraw));
+bDraw();
+
+/* ---------- translate ---------- */
+const TR=[
+ ['Ми з чоловіком познайомилися в черзі в кав’ярні й одразу знайшли спільну мову.','My husband and I met in a queue at a café and hit it off immediately.'],
+ ['Мій син — точна копія свого тата, але характером він схожий на мене.','My son is the spitting image of his dad, but he takes after me in character.'],
+ ['Останнім часом я намагаюся менше пити кави.','Lately I’ve been trying to cut down on coffee.'],
+ ['Ти коли-небудь сварився з найкращим другом? Як ви помирилися?','Have you ever fallen out with your best friend? How did you make up?'],
+ ['Я не довіряю секрети колегам — вони просто знайомі.','I don’t confide in my colleagues — they’re just acquaintances.'],
+ ['Цього тижня я працюю з дому, бо в офісі ремонт.','This week I’m working from home because they’re renovating the office.'],
+ ['Вона жайворонок: щоранку встає о шостій і дотримується режиму.','She’s an early bird: she gets up at six every morning and sticks to her routine.'],
+ ['Ми з однокласниками поступово віддалилися, але я досі підтримую зв’язок із двома з них.','My classmates and I have drifted apart, but I still keep in touch with two of them.'],
+ ['Він постійно скаржиться на свій шалений графік!','He’s always complaining about his hectic schedule!'],
+ ['— Перепрошую, тут вільно? — Так, звісно, сідайте.','— Excuse me, is anyone sitting here? — No, go ahead.'],
+ ['Цього року наша команда здобула багато досвіду.','Our team has gained a lot of experience this year.'],
+ ['Мені важко відкриватися новим людям, тому я рідко виходжу із зони комфорту.','It’s hard for me to open up to new people, so I rarely step out of my comfort zone.'],
+ ['Не сприймай батьків як належне — зателефонуй їм сьогодні.','Don’t take your parents for granted — call them today.']];
+$('#tlist').innerHTML=TR.map((t,i)=>'<div class="qi"><p><b>'+(i+1)+'.</b> '+esc(t[0])+'</p><textarea id="tr'+i+'" rows="2" aria-label="Translation '+(i+1)+'">'+esc(saved['tr'+i]||'')+'</textarea><div style="margin-top:8px"><button data-t="'+i+'">Show answer</button></div><p class="fb" id="ta'+i+'" hidden><b>Model:</b> '+esc(t[1])+'</p></div>').join('');
+$('#tlist').addEventListener('input',e=>{if(e.target.id&&e.target.id.startsWith('tr')){saved[e.target.id]=e.target.value;save()}});
+$('#tlist').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;const f=$('#ta'+b.dataset.t);f.hidden=!f.hidden;b.textContent=f.hidden?'Show answer':'Hide answer'});
+
+/* ---------- copy answers ---------- */
+$('#copy').addEventListener('click',()=>{
+ const L=['Your people, your days — answers',''];
+ L.push('Fix it:');FIX.forEach((f,i)=>L.push((i+1)+'. '+($('#fx'+i).value.trim()||'—')));
+ L.push('','Friendship court:');CASES.forEach((c,i)=>L.push((i+1)+'. '+(saved['c'+i]!=null?c[1][saved['c'+i]]:'—')));
+ L.push('','Translation:');TR.forEach((t,i)=>L.push((i+1)+'. '+($('#tr'+i).value.trim()||'—')));
+ L.push('','Scores: particles '+pOk+'/'+PART.length+', tenses '+dOk+'/'+DET.length+', showdown '+($('#na').value||'Player 1')+' '+st.a+' – '+($('#nb').value||'Player 2')+' '+st.b);
+ const txt=L.join('\n'),box=$('#copybox');
+ const fallback=()=>{box.style.display='block';box.value=txt;box.focus();box.select();$('#copymsg').textContent='Copy the text below and send it to your teacher.'};
+ try{navigator.clipboard.writeText(txt).then(()=>{$('#copymsg').textContent='Copied! Paste it into a message to your teacher.'},fallback)}catch(e){fallback()}});
+}
+</script>
+</body>
+</html>
