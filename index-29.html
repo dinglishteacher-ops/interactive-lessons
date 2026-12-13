@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 2 revision homework</title>
+<meta name="claude:search" content="An online revision homework for B2+/C1 English learners on travel and movement vocabulary and advanced grammar. Learners fill gaps, pick options and rewrite sentences across eleven self-checking tasks, then copy a results report for their teacher. It looks like a metro line with stations, one per task, branded dinglish.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1720);--ink:light-dark(#13242e,#e9eef2);--soft:light-dark(#f2f6f9,#16222d);--line:light-dark(#d6dee5,#2a3946);--blue:light-dark(#0062b8,#5aa6ff);--band:#0062b8;--red:light-dark(#d7002a,#ff5a72);--ok:light-dark(#0b7a3b,#4cd38a);--okbg:light-dark(#e6f6ec,#123222);--bad:light-dark(#c4001f,#ff7085);--badbg:light-dark(#fdecef,#3a1820);--muted:light-dark(#566673,#9fb0bd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--band);color:#fff;padding:34px 0 26px}
+.hero .brand{font-weight:800;letter-spacing:.02em;opacity:.9}
+.hero h1{font-size:clamp(32px,6vw,50px);font-weight:800;margin:10px 0 8px}
+.hero p{margin:0;max-width:62ch;opacity:.95}
+.line{display:flex;align-items:center;margin:26px 0 4px;overflow-x:auto;padding:6px 2px 10px}
+.line a{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;color:var(--band);font-weight:800;text-decoration:none;border:4px solid #fff;position:relative}
+.line a.done{background:#ffd23f;border-color:#ffd23f;color:#13242e}
+.line i{flex:1 0 14px;height:6px;background:rgba(255,255,255,.55)}
+.legend{font-size:14px;opacity:.9}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.bar input{flex:1 1 180px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--soft)}
+.score{font-weight:800;font-size:20px;white-space:nowrap}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--blue);background:var(--blue);color:#fff;font-weight:700}
+.btn.ghost{background:transparent;color:var(--blue)}
+</style>
+<header class="hero">
+<div class="wrap">
+<div class="brand">dinglish · homework</div>
+<h1>Unit 2 revision: on the move</h1>
+<p>All the words and grammar from Unit 2: movement verbs, idioms, rush-hour vocabulary, space phrases and phrasal nouns, wishes and regrets, inversion, fronting and cleft sentences. Do the tasks in any order. Your answers save automatically in this browser.</p>
+<nav class="line" id="line" aria-label="Tasks"></nav>
+<div class="legend">Each station is a task. It turns yellow when you check it.</div>
+</div>
+</header>
+<div class="bar"><div class="wrap">
+<input id="name" placeholder="Your name" aria-label="Your name" autocomplete="name">
+<span class="score" id="score">0 / 0</span>
+<button class="btn" id="checkAll">Check all</button>
+<button class="btn ghost" id="report">Send to teacher</button>
+</div></div>
+
+<style>
+main{padding:10px 0 40px}
+section.task{padding:34px 0 8px;border-bottom:1px solid var(--line)}
+.tnum{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;margin-right:12px;flex:none}
+.thead{display:flex;align-items:center;margin-bottom:6px}
+.thead h2{font-size:clamp(23px,3.4vw,30px);font-weight:800}
+.tag{font-size:14px;color:var(--muted);margin:0 0 8px 52px}
+.ins{margin:4px 0 14px}
+details.note{background:var(--soft);border-radius:12px;padding:10px 14px;margin:0 0 16px}
+details.note summary{cursor:pointer;font-weight:700;color:var(--blue)}
+details.note p,details.note ul{margin:8px 0}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.bank span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:15px}
+ol.items{list-style:none;padding:0;margin:0;counter-reset:n}
+ol.items>li{counter-increment:n;display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px 8px;padding:12px 0;border-top:1px dashed var(--line)}
+ol.items>li::before{content:counter(n)".";font-weight:800;color:var(--blue)}
+.q{line-height:1.9}
+.q input,.q select,.full input{border:2px solid var(--line);border-radius:8px;padding:4px 8px;background:var(--soft);max-width:100%}
+.q input{width:11em}
+.full{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;margin-top:4px}
+.full b{white-space:nowrap}
+.full input{flex:1 1 260px;width:100%}
+.sub{color:var(--muted);font-size:15px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.opts button{min-height:44px;padding:4px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg)}
+.opts button.sel{border-color:var(--blue);background:var(--soft);font-weight:700}
+.ok{border-color:var(--ok)!important;background:var(--okbg)!important}
+.bad{border-color:var(--bad)!important;background:var(--badbg)!important}
+.fb{grid-column:2;font-size:15px}
+.fb .k{color:var(--ok);font-weight:700}
+.fb .x{color:var(--bad);font-weight:700}
+.own{margin-left:8px;border:0;background:none;color:var(--blue);text-decoration:underline;font-size:14px;min-height:32px}
+.tfoot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 20px}
+.tres{font-weight:700}
+</style>
+<main class="wrap" id="tasks"></main>
+
+<style>
+footer{background:var(--band);color:#fff;padding:26px 0 40px}
+footer h3{font-size:24px;font-weight:800;margin-bottom:6px}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;place-items:center;z-index:20;padding:16px}
+.dlg.on{display:grid}
+.dlg div{background:var(--bg);color:var(--ink);border-radius:16px;padding:20px;max-width:620px;width:100%}
+.dlg textarea{width:100%;height:260px;font:14px/1.45 Overpass,sans-serif;border:2px solid var(--line);border-radius:10px;padding:10px;background:var(--soft);color:var(--ink)}
+.dlg .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+</style>
+<footer><div class="wrap">
+<h3>Finished?</h3>
+<p>Press <b>Check all</b>, then <b>Send to teacher</b> and paste the report into our chat. dinglish</p>
+<button class="btn ghost" id="reset" style="color:#fff;border-color:#fff">Clear my answers</button>
+</div></footer>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div>
+<h3 id="dlgT">Your report</h3>
+<p class="sub">Copy it and send it to your teacher in Telegram or Viber.</p>
+<textarea id="rep" readonly></textarea>
+<div class="row"><button class="btn" id="copy">Copy</button><button class="btn ghost" id="close">Close</button><span id="copied" class="sub"></span></div>
+</div></div>
+
+<script>
+{
+const T=[
+{id:'t1',title:'Movement verbs',tag:'vocabulary',type:'gap',
+ ins:'Complete the sentences with the verbs from the box in the correct form. Use each verb once.',
+ bank:['hobble','lurch','shuffle','stagger','wobble','stumble','stride','surge'],
+ items:[
+ ['After twisting her ankle on the hike, Olena had to ___ back to the car.',['hobble']],
+ ['The tram braked suddenly and all the standing passengers ___ forward.',['lurched']],
+ ['Every morning my grandad ___ into the kitchen in his old slippers.',['shuffles','shuffled']],
+ ['Carrying three heavy suitcases, he ___ up the stairs to the platform.',['staggered']],
+ ['The little boy ___ on his new bike and then fell into a puddle.',['wobbled']],
+ ['I ___ over a loose paving stone and nearly dropped my coffee.',['stumbled']],
+ ['The manager ___ into the room, looking confident and ready for the meeting.',['strode']],
+ ['As soon as the gates opened, the fans ___ towards the stage.',['surged']]]},
+{id:'t2',title:'One verb, two meanings',tag:'literal and figurative verbs',type:'pair',
+ ins:'Write one verb (base form) that fits both sentences: the first is literal, the second is figurative.',
+ bank:['backpedal','drive','fly','jump','park','sail','stagger','stumble'],
+ items:[
+ [['We ___ along the coast of Croatia on a small yacht.','Don\'t worry, you\'ll ___ through the interview.'],['sail']],
+ [['Can you ___ me to the station tomorrow?','Stop ___ yourself so hard. You need a rest.'],['drive']],
+ [['We\'re going to ___ to Lisbon on Friday.','Sorry, I\'m late, I have to ___ ! See you!'],['fly']],
+ [['Kids love to ___ into the pool.','The taxi driver ___ the lights and we nearly crashed.'],['jump']],
+ [['There\'s nowhere to ___ near the stadium.','Let\'s ___ this question and come back to it next week.'],['park']],
+ [['She ___ on the icy step and fell.','He ___ over his words during the presentation.'],['stumble']],
+ [['He ___ out of the bar at midnight.','We were ___ by the price of the tickets.'],['stagger']],
+ [['If you ___ on this old bike, the brakes come on.','The minister ___ when journalists asked about the new tax.'],['backpedal']]]},
+{id:'t3',title:'Idioms in mini-dialogues',tag:'idioms',type:'select',
+ ins:'Choose the idiom that completes each dialogue. Use each option once.',
+ opts:['plain sailing','driving me up the wall','Steer clear of','the driving force','gone downhill','in the same boat','took him for a ride','whatever floats his boat'],
+ items:[
+ ['A: How was your first week at the new job?<br>B: Honestly, it wasn\'t all ___ . My laptop didn\'t work for three days.','plain sailing'],
+ ['A: Why are you so stressed?<br>B: The neighbours\' renovation is ___ . They start drilling at 8 a.m.!','driving me up the wall'],
+ ['A: Any tips for Rome?<br>B: ___ the restaurants next to the Colosseum. They\'re terribly overpriced.','Steer clear of'],
+ ['A: Who organised the charity run?<br>B: Iryna. She was ___ behind it from the very start.','the driving force'],
+ ['A: Is that café still good?<br>B: Not really. It\'s ___ since the new owners took over.','gone downhill'],
+ ['A: I can\'t afford a holiday this year.<br>B: Don\'t worry, we\'re all ___ .','in the same boat'],
+ ['A: He paid 80 euros for a ten-minute taxi ride!<br>B: Wow, the driver really ___ .','took him for a ride'],
+ ['A: My brother spends every weekend collecting old train tickets.<br>B: Well, ___ !','whatever floats his boat']]},
+{id:'t4',title:'Rush hour words',tag:'vocabulary from King Solomon\'s Carpet',type:'select',
+ ins:'Choose the word that completes each sentence. Use each option once.',
+ opts:['heaving','a disembodied voice','bulging','crammed','clutching','loomed','gazed','shoving','fidgeting','ceased','bound for','throng','relinquish','squashed'],
+ items:[
+ ['At 8:30 the platform was absolutely ___ with commuters.','heaving'],
+ ['Suddenly ___ announced that the train would be delayed.','a disembodied voice'],
+ ['Her backpack was ___ with books and snacks.','bulging'],
+ ['Twelve of us ___ into a lift that was meant for six people.','crammed'],
+ ['An old man was ___ his ticket as if someone might steal it.','clutching'],
+ ['The dark shape of the station ___ out of the fog.','loomed'],
+ ['She ___ out of the window for the whole journey, lost in thought.','gazed'],
+ ['Stop ___ ! There\'s room for everyone.','shoving'],
+ ['The boy kept ___ in his seat. He just couldn\'t sit still.','fidgeting'],
+ ['When the train stopped in the tunnel, all conversation ___ .','ceased'],
+ ['This train is ___ Kharkiv, calling at Poltava.','bound for'],
+ ['A huge ___ of tourists filled the square.','throng'],
+ ['He refused to ___ his seat to the pregnant woman.','relinquish'],
+ ['I spent the whole journey ___ between two men with huge rucksacks.','squashed']]},
+{id:'t5',title:'Phrasal nouns',tag:'word formation',type:'gap',
+ ins:'Make a phrasal noun from the words in brackets. Write it as one word.',
+ items:[
+ ['Scientists have made a major ___ in battery technology. (break / through)',['breakthrough']],
+ ['We\'re planning a romantic ___ to the mountains. (get / away)',['getaway']],
+ ['Nobody knows what the ___ of the negotiations will be. (come / out)',['outcome']],
+ ['The weather ___ for the weekend is sunny and warm. (look / out)',['outlook']],
+ ['The project suffered a serious ___ when the main investor left. (set / back)',['setback']],
+ ['From the ___ , it was clear that the trip would be expensive. (set / out)',['outset']],
+ ['The initial ___ on equipment was huge, but it paid off. (lay / out)',['outlay']],
+ ['There was a public ___ when the city doubled ticket prices. (cry / out)',['outcry']],
+ ['Budget ___ mean there will be fewer trains at night. (cut / back)',['cutbacks']]]},
+{id:'t6',title:'Space phrases',tag:'phrases from the space tourism lesson',type:'mc',
+ ins:'Choose the correct word.',
+ items:[
+ ['Do you think every region gets its fair ___ of government money?',['share','part','piece'],0],
+ ['She had to overcome many ___ to become a pilot.',['fences','hurdles','walls'],1],
+ ['The bus was racing down the hill at breakneck ___ .',['rate','pace','speed'],2],
+ ['Every great explorer wants to leave their ___ on the world.',['mark','sign','trace'],0],
+ ['He never stops ___ about his trips to Bali.',['praising','bragging','admiring'],1],
+ ['Closing the airport had a knock-on ___ on local hotels.',['reaction','outcome','effect'],2],
+ ['We were ___ by the size of the canyon.',['astounded','astounding','astound'],0],
+ ['The airline went bankrupt years ago and is now ___ .',['deficient','defunct','defeated'],1],
+ ['The ___ of the pandemic changed travel forever.',['breakout','breakdown','outbreak'],2]]},
+{id:'t7',title:'Wishes and regrets',tag:'grammar',type:'mc',
+ note:'<p><b>wish / if only</b> + Past Simple: бажання про теперішнє (<i>I wish I had more time</i>). + Past Perfect: жаль про минуле (<i>If only I hadn\'t left it</i>). + could: те, чого не можеш (<i>I wish I could swim</i>). + would: дратівлива звичка когось іншого (<i>I wish you would stop</i>).</p><p><b>would rather / would sooner</b> + інфінітив без to про себе (<i>I\'d rather go</i>); + Past Simple / Past Perfect про інших (<i>I\'d rather you didn\'t smoke</i>, <i>I\'d sooner you had told me</i>). <b>had better</b> + інфінітив без to.</p><p><b>It\'s (high / about) time</b> + Past Simple (<i>It\'s high time we booked</i>) або <b>It\'s time to</b> + інфінітив.</p>',
+ ins:'Choose the correct option.',
+ items:[
+ ['I wish I ___ more time to travel.',['have','had','would have'],1],
+ ['If only I ___ my passport at home yesterday!',['didn\'t leave','hadn\'t left','wouldn\'t leave'],1],
+ ['I wish my brother ___ interrupting me all the time!',['would stop','stops','had stopped'],0],
+ ['It\'s high time we ___ our summer holiday.',['book','booked','will book'],1],
+ ['I\'d rather you ___ smoke in the car.',['don\'t','didn\'t','won\'t'],1],
+ ['I\'d rather ___ by train than by bus.',['go','to go','going'],0],
+ ['You\'d better ___ now or you\'ll miss the last train.',['leave','to leave','left'],0],
+ ['I wish I ___ speak Spanish. I\'d love to live in Barcelona.',['can','could','would'],1],
+ ['I\'d sooner you ___ told me the truth yesterday.',['had','have','would have'],0],
+ ['It\'s about time the city ___ more cycle lanes.',['builds','built','has built'],1]]},
+{id:'t8',title:'Negative inversion',tag:'grammar: key word transformations',type:'trans',
+ note:'<p>Після заперечних і обмежувальних слів на початку речення ставимо <b>допоміжне дієслово перед підметом</b>, як у питанні: <i>Never have I seen…</i>, <i>Rarely does he complain…</i></p><ul><li><b>Hardly / Scarcely … when</b>, <b>No sooner … than</b> + had + V3.</li><li><b>Little did I know…</b></li><li><b>Not until / Only when / Only after / Only if</b>: інверсія в <b>другій</b> частині (<i>Not until I got home did I realise…</i>).</li><li><b>Not only</b> + інверсія, <b>but … also</b> звичайний порядок.</li></ul>',
+ ins:'Complete the second sentence so that it means the same as the first. Start with the words given.',
+ items:[
+ ['I have never seen such a beautiful sunset.','Never',['never have i seen such a beautiful sunset','never before have i seen such a beautiful sunset']],
+ ['He rarely complains about long journeys.','Rarely',['rarely does he complain about long journeys']],
+ ['We had just boarded the plane when the storm started.','Hardly',['hardly had we boarded the plane when the storm started']],
+ ['I had just closed my eyes when the alarm went off.','No sooner',['no sooner had i closed my eyes than the alarm went off']],
+ ['She didn\'t know that the trip would change her life.','Little',['little did she know that the trip would change her life','little did she know the trip would change her life']],
+ ['I didn\'t realise I\'d lost my wallet until I got home.','Not until',['not until i got home did i realise i had lost my wallet','not until i got home did i realise i\'d lost my wallet','not until i got home did i realise that i had lost my wallet','not until i got home did i realise that i\'d lost my wallet','not until i got home did i realize i had lost my wallet','not until i got home did i realize i\'d lost my wallet']],
+ ['You must not open the doors while the train is moving.','Under no circumstances',['under no circumstances must you open the doors while the train is moving','under no circumstances should you open the doors while the train is moving']],
+ ['The hotel was dirty and it was also noisy.','Not only',['not only was the hotel dirty but it was also noisy','not only was the hotel dirty but also noisy','not only was the hotel dirty it was also noisy']],
+ ['You can only get a discount if you book early.','Only if',['only if you book early can you get a discount','only if you book early will you get a discount']],
+ ['He didn\'t stop to rest once.','Not once',['not once did he stop to rest']]]},
+{id:'t9',title:'Correct or wrong?',tag:'grammar: inversion and fronting traps',type:'tf',
+ ins:'Is the sentence correct? Choose, then check the correction.',
+ items:[
+ ['Here comes the bus!',true,''],
+ ['Here comes it!',false,'Here it comes!'],
+ ['Down did the rain come.',false,'Down came the rain.'],
+ ['So tired I was that I fell asleep on the bus.',false,'So tired was I that I fell asleep on the bus.'],
+ ['Such was the noise that we couldn\'t sleep.',true,''],
+ ['Young as is he, he\'s very wise.',false,'Young as he is, he\'s very wise.'],
+ ['Little I knew about the strike.',false,'Little did I know about the strike.'],
+ ['Not until I got home did I notice the scratch.',true,''],
+ ['Only after the storm we realised the danger.',false,'Only after the storm did we realise the danger.'],
+ ['Into the room ran a black cat.',true,''],
+ ['Hardly had we left than it started to rain.',false,'Hardly had we left when it started to rain.'],
+ ['Coffee I can live without; tea I can\'t.',true,'']]},
+{id:'t10',title:'Make it dramatic',tag:'grammar: so / such, fronting, as / though',type:'trans',
+ note:'<ul><li><b>So</b> + прикметник + be + підмет + that: <i>So heavy was the rain that…</i>; з прислівником do/does/did: <i>So quietly did she speak that…</i></li><li><b>Such</b> + be + іменник + that: <i>Such were the crowds that…</i></li><li>Місце / напрямок + дієслово руху + іменник: <i>On the hill stands a castle.</i> Із займенником без інверсії: <i>Away they flew.</i></li><li>Прикметник + <b>as / though</b> + підмет + дієслово = although: <i>Cold as it was…</i>, <i>Much as I love…</i></li><li><i>…and win he did!</i> = і таки виграв.</li></ul>',
+ ins:'Rewrite the sentences starting with the words given.',
+ items:[
+ ['The traffic was so heavy that we missed the flight.','So heavy',['so heavy was the traffic that we missed the flight']],
+ ['The crowds were so huge that we couldn\'t move.','Such',['such were the crowds that we couldn\'t move','such were the crowds that we could not move']],
+ ['She spoke so quietly that nobody heard her.','So quietly',['so quietly did she speak that nobody heard her','so quietly did she speak that no one heard her']],
+ ['Although it was cold, we went swimming.','Cold',['cold as it was we went swimming','cold though it was we went swimming']],
+ ['Although I love my job, I need a holiday.','Much',['much as i love my job i need a holiday']],
+ ['An old castle stands on the hill.','On the hill',['on the hill stands an old castle']],
+ ['The children ran out of the classroom.','Out of the classroom',['out of the classroom ran the children']],
+ ['They flew away.','Away',['away they flew']],
+ ['The food was bad. The service was even worse.','The food was bad. Even worse',['the food was bad even worse was the service']],
+ ['He promised he would win, and he really won.','He promised he would win, and',['he promised he would win and win he did']]]},
+{id:'t11',title:'Cleft sentences',tag:'grammar: putting the focus',type:'trans',
+ note:'<ul><li><b>It was</b> + фокус + who / that: <i>It was my sister who booked…</i></li><li><b>What</b> + підмет + дієслово + is / was: <i>What I need is…</i></li><li><b>All</b> (that) … is / was = єдине, що: <i>All I took was…</i></li><li><b>What we did was (to)</b> + V; <b>What happened was (that)</b> + речення.</li><li><b>The reason (why)</b> … <b>is that</b> …</li></ul>',
+ ins:'Complete the second sentence so that it means the same as the first. Start with the words given.',
+ items:[
+ ['My sister booked the tickets.','It was',['it was my sister who booked the tickets','it was my sister that booked the tickets']],
+ ['I need a long holiday.','What',['what i need is a long holiday']],
+ ['I only took a small backpack.','All',['all i took was a small backpack','all that i took was a small backpack']],
+ ['We hired a car and drove to the coast.','What we did',['what we did was hire a car and drive to the coast','what we did was to hire a car and drive to the coast','what we did was hire a car and drove to the coast']],
+ ['Our flight was cancelled, so we slept at the airport.','What happened',['what happened was that our flight was cancelled so we slept at the airport','what happened was our flight was cancelled so we slept at the airport']],
+ ['I travel because I love meeting people.','The reason',['the reason i travel is that i love meeting people','the reason why i travel is that i love meeting people','the reason i travel is because i love meeting people','the reason why i travel is because i love meeting people','the reason i travel is i love meeting people']],
+ ['The delay annoyed me, not the queue.','It was',['it was the delay that annoyed me not the queue','it was the delay which annoyed me not the queue']],
+ ['The view surprised me most.','What',['what surprised me most was the view','what surprised me the most was the view']]]},
+{id:'t12',title:'Translate into English',tag:'mixed revision',type:'tr',
+ ins:'Translate the sentences using Unit 2 words and grammar. If your version is different from the model but correct, press "My answer is correct too".',
+ items:[
+ ['Ледве я вийшов з дому, як почався дощ.',['hardly had i left home when it started to rain','hardly had i left the house when it started to rain','hardly had i left home when it started raining','no sooner had i left home than it started to rain','no sooner had i left the house than it started to rain','scarcely had i left home when it started to rain']],
+ ['Шкода, що я не забронював готель заздалегідь.',['i wish i had booked the hotel in advance','if only i had booked the hotel in advance','i wish i\'d booked the hotel in advance']],
+ ['Ні в якому разі не залишайте дітей без нагляду.',['on no account should you leave children unattended','under no circumstances should you leave children unattended','on no account must you leave children unattended','under no circumstances must you leave children unattended','on no account should children be left unattended']],
+ ['Саме в Римі ми загубили паспорти.',['it was in rome that we lost our passports','it was in rome where we lost our passports']],
+ ['Хоч як дивно це звучить, я люблю аеропорти.',['strange as it may seem i love airports','strange as it may sound i love airports','strange as it seems i love airports','strange though it may seem i love airports']],
+ ['Ось і наш потяг!',['here comes our train','here\'s our train']],
+ ['Люди, які штовхаються в метро, зводять мене з розуму.',['people who shove in the metro drive me up the wall','people who push in the metro drive me up the wall','people who shove on the metro drive me up the wall','people shoving in the metro drive me up the wall']],
+ ['Єдине, що мені потрібно, це коротка поїздка за місто.',['all i need is a short getaway','all i need is a quick getaway','all that i need is a short getaway','all i need is a short trip out of town']]]}
+];
+
+const KEY='dinglish-u2-revision-hw';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.a=S.a||{};S.own=S.own||{};S.checked=S.checked||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').toLowerCase().replace(/[’‘`´]/g,"'").replace(/[“”"]/g,'').replace(/[.,!?;:—–-]/g,' ').replace(/\s+/g,' ').trim();
+const blank=(t,inner)=>t.split('___').join(inner);
+
+const total=T.reduce((n,t)=>n+t.items.length,0);
+
+function itemHTML(t,i,it){
+ const k=t.id+'_'+i, v=esc(S.a[k]??'');
+ if(t.type==='gap') return `<div class="q">${blank(esc(it[0]),`<input id="${k}" value="${v}" aria-label="gap ${i+1}" autocomplete="off" spellcheck="false">`)}</div>`;
+ if(t.type==='pair') return `<div class="q">a) ${esc(it[0][0])}<br>b) ${esc(it[0][1])}<br><input id="${k}" value="${v}" aria-label="verb ${i+1}" autocomplete="off" spellcheck="false"></div>`;
+ if(t.type==='select'){const sel=`<select id="${k}" aria-label="option ${i+1}"><option value="">choose…</option>${t.opts.map(o=>`<option${S.a[k]===o?' selected':''}>${esc(o)}</option>`).join('')}</select>`;return `<div class="q">${blank(it[0],sel)}</div>`}
+ if(t.type==='mc') return `<div class="q">${esc(it[0])}</div><div></div><div class="opts" data-k="${k}">${it[1].map((o,j)=>`<button type="button" data-j="${j}" class="${S.a[k]==j?'sel':''}">${esc(o)}</button>`).join('')}</div>`;
+ if(t.type==='tf') return `<div class="q">${esc(it[0])}</div><div></div><div class="opts" data-k="${k}"><button type="button" data-j="1" class="${S.a[k]=='1'?'sel':''}">Correct</button><button type="button" data-j="0" class="${S.a[k]=='0'?'sel':''}">Wrong</button></div>`;
+ if(t.type==='trans') return `<div><div class="sub">${esc(it[0])}</div><div class="full"><b>${esc(it[1])}</b><input id="${k}" value="${v}" aria-label="rewrite ${i+1}" autocomplete="off" spellcheck="false"></div></div>`;
+ if(t.type==='tr') return `<div><div>${esc(it[0])}</div><div class="full"><input id="${k}" value="${v}" aria-label="translation ${i+1}" autocomplete="off" spellcheck="false"></div></div>`;
+}
+document.getElementById('tasks').innerHTML=T.map((t,n)=>`
+<section class="task" id="${t.id}">
+<div class="thead"><span class="tnum">${n+1}</span><h2>${esc(t.title)}</h2></div>
+<p class="tag">${esc(t.tag)}</p>
+${t.note?`<details class="note"><summary>Пригадай правило</summary>${t.note}</details>`:''}
+<p class="ins">${esc(t.ins)}</p>
+${t.bank?`<div class="bank">${t.bank.map(b=>`<span>${esc(b)}</span>`).join('')}</div>`:''}
+<ol class="items">${t.items.map((it,i)=>`<li id="li_${t.id}_${i}">${itemHTML(t,i,it)}<div class="fb" id="fb_${t.id}_${i}"></div></li>`).join('')}</ol>
+<div class="tfoot"><button class="btn" data-check="${t.id}">Check task ${n+1}</button><span class="tres" id="res_${t.id}"></span></div>
+</section>`).join('');
+document.getElementById('line').innerHTML=T.map((t,n)=>`${n?'<i></i>':''}<a href="#${t.id}" id="st_${t.id}" title="${esc(t.title)}">${n+1}</a>`).join('');
+
+const full=(t,it,val)=>{const st=norm(it[1]),v=norm(val);return v.startsWith(st)?v:st+' '+v};
+function correctText(t,it){
+ if(t.type==='gap'||t.type==='pair') return it[1][0];
+ if(t.type==='select') return it[1];
+ if(t.type==='mc') return it[1][it[2]];
+ if(t.type==='tf') return it[1]?'Correct':'Wrong. '+it[2];
+ if(t.type==='trans') return t.id==='t10'||t.id==='t8'||t.id==='t11' ? it[2][0].replace(/^./,c=>c.toUpperCase()) : '';
+ if(t.type==='tr') return it[1][0].replace(/^./,c=>c.toUpperCase());
+}
+function isRight(t,i){
+ const it=t.items[i],k=t.id+'_'+i,val=S.a[k];
+ if(S.own[k]) return true;
+ if(val===undefined||val==='') return false;
+ if(t.type==='gap'||t.type==='pair') return it[1].includes(norm(val));
+ if(t.type==='select') return val===it[1];
+ if(t.type==='mc') return Number(val)===it[2];
+ if(t.type==='tf') return (val==='1')===it[1];
+ if(t.type==='trans') return it[2].map(norm).includes(full(t,it,val));
+ if(t.type==='tr') return it[1].map(norm).includes(norm(val));
+}
+function check(id,quiet){
+ const t=T.find(x=>x.id===id);let ok=0;
+ t.items.forEach((it,i)=>{
+  const k=t.id+'_'+i,r=isRight(t,i),fb=document.getElementById('fb_'+k);
+  const el=document.getElementById(k)||document.querySelector(`[data-k="${k}"] .sel`);
+  document.querySelectorAll(`#li_${k} input,#li_${k} select,#li_${k} .opts button`).forEach(e=>e.classList.remove('ok','bad'));
+  if(el) el.classList.add(r?'ok':'bad');
+  if(t.type==='mc'||t.type==='tf'){const b=document.querySelector(`[data-k="${k}"] [data-j="${t.type==='mc'?it[2]:(it[1]?1:0)}"]`);if(!r&&b)b.classList.add('ok')}
+  const ans=correctText(t,it);
+  let h=r?`<span class="k">✓</span>${S.own[k]?' <span class="sub">(your own version)</span>':''}`:`<span class="x">✗</span> <span class="k">${esc(ans)}</span>`;
+  if(t.type==='tf'&&r&&!it[1]) h+=` <span class="sub">${esc(it[2])}</span>`;
+  if(!r&&(t.type==='trans'||t.type==='tr')&&S.a[k]) h+=`<button class="own" data-own="${k}" data-t="${t.id}">My answer is correct too</button>`;
+  fb.innerHTML=h; if(r) ok++;
+ });
+ S.checked[id]=ok;save();
+ document.getElementById('res_'+id).textContent=`${ok} / ${t.items.length}`;
+ document.getElementById('st_'+id).classList.add('done');
+ score();
+}
+function score(){
+ const n=T.reduce((s,t)=>s+(S.checked[t.id]??0),0);
+ document.getElementById('score').textContent=`${n} / ${total}`;
+}
+document.addEventListener('input',e=>{const k=e.target.id;if(/^t\d+_\d+$/.test(k)){S.a[k]=e.target.value;delete S.own[k];save()}if(k==='name'){S.name=e.target.value;save()}});
+document.addEventListener('change',e=>{const k=e.target.id;if(e.target.tagName==='SELECT'&&/^t\d+_\d+$/.test(k)){S.a[k]=e.target.value;save()}});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.opts button');
+ if(b){const box=b.parentElement,k=box.dataset.k;box.querySelectorAll('button').forEach(x=>x.classList.remove('sel','ok','bad'));b.classList.add('sel');S.a[k]=b.dataset.j;save();return}
+ const c=e.target.closest('[data-check]');if(c){check(c.dataset.check);return}
+ const o=e.target.closest('[data-own]');if(o){S.own[o.dataset.own]=true;save();check(o.dataset.t);return}
+});
+document.getElementById('checkAll').onclick=()=>T.forEach(t=>check(t.id));
+const nm=document.getElementById('name');nm.value=S.name||'';
+function buildReport(){
+ T.forEach(t=>check(t.id));
+ const n=T.reduce((s,t)=>s+(S.checked[t.id]??0),0);
+ let r=`dinglish · Unit 2 revision homework\nName: ${S.name||'(no name)'}\nScore: ${n} / ${total} (${Math.round(n/total*100)}%)\n`;
+ T.forEach((t,ti)=>{
+  r+=`\n${ti+1}. ${t.title}: ${S.checked[t.id]} / ${t.items.length}`;
+  t.items.forEach((it,i)=>{const k=t.id+'_'+i;
+   let val=S.a[k];
+   if(t.type==='mc'&&val!==undefined) val=it[1][val];
+   if(t.type==='tf'&&val!==undefined) val=val==='1'?'Correct':'Wrong';
+   if(t.type==='trans'&&val) val=it[1]+' '+val;
+   if(S.own[k]) r+=`\n   ${i+1}) ✓* ${val} (own version, please check)`;
+   else if(!isRight(t,i)) r+=`\n   ${i+1}) ✗ ${val||'(empty)'} → ${correctText(t,it)}`;
+  });
+ });
+ return r;
+}
+const dlg=document.getElementById('dlg');
+document.getElementById('report').onclick=()=>{document.getElementById('rep').value=buildReport();document.getElementById('copied').textContent='';dlg.classList.add('on');document.getElementById('copy').focus()};
+document.getElementById('close').onclick=()=>dlg.classList.remove('on');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')dlg.classList.remove('on')});
+document.getElementById('copy').onclick=async()=>{const ta=document.getElementById('rep');let ok=false;try{await navigator.clipboard.writeText(ta.value);ok=true}catch(e){try{ta.select();ok=document.execCommand('copy')}catch(_){}}document.getElementById('copied').textContent=ok?'Copied! Paste it into our chat.':'Select the text and copy it manually.'};
+let armed=false;
+document.getElementById('reset').onclick=e=>{if(!armed){armed=true;e.target.textContent='Press again to clear everything';setTimeout(()=>{armed=false;e.target.textContent='Clear my answers'},4000);return}S={a:{},own:{},checked:{},name:S.name};save();location.reload()};
+T.forEach(t=>{if(S.checked[t.id]!==undefined)check(t.id)});
+score();
+}
+</script>
+</body>
+</html>
