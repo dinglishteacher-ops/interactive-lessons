@@ -6,6 +6,7 @@ Repository with interactive English lessons.
 
 | Lesson | File |
 |--------|------|
+| Unit 2 revision homework | [index-29.html](index-29.html) |
 | Jobs: video worksheet | [index-28.html](index-28.html) |
 | Your people, your days | [Your people your days - dinglish.html](Your%20people%20your%20days%20-%20dinglish.html) |
 | Verb Speed Dating | [index-27.html](index-27.html) |
@@ -51,5 +52,5 @@ Repository with interactive English lessons.
 | Gerund & Infinitive — тест | [gerund-infinitive-test.html](gerund-infinitive-test.html) |
 | Grammar Revision — NMT Practice \| dinglish | [grammar-revision-nmt-b1.html](grammar-revision-nmt-b1.html) |
 | Skincare English — Revision Lesson | [skincare-english-revision.html](skincare-english-revision.html) |
-| Revision Lesson · Units 1–6 | [revision-lesson.html](revision-lesson.html) |
 | Coffee drinker? — Intermediate Plus 1.1 | [coffee-drinker-1.1.html](coffee-drinker-1.1.html) |
+| Revision Lesson · Units 1–6 | [revision-lesson.html](revision-lesson.html) |
