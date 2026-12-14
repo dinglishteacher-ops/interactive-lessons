@@ -6,6 +6,7 @@ Repository with interactive English lessons.
 
 | Lesson | File |
 |--------|------|
+| Both, either, neither — B1 | [index-30.html](index-30.html) |
 | Unit 2 revision homework | [index-29.html](index-29.html) |
 | Jobs: video worksheet | [index-28.html](index-28.html) |
 | Your people, your days | [Your people your days - dinglish.html](Your%20people%20your%20days%20-%20dinglish.html) |
