@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linking words · NMT practice</title>
+<meta name="claude:search" content="An interactive online English lesson for NMT exam preparation on linking words: contrast, reason, result and purpose. Students choose correct linkers, rewrite sentences, match halves, complete an exam-style gapped text, find mistakes and translate sentences from Ukrainian. Clean white worksheet look with red-pen accents and highlighter marks. Also known as connectors, conjunctions, discourse markers worksheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121417);--ink:light-dark(#14181f,#eef0f3);--mut:light-dark(#5b6270,#9aa1ad);--line:light-dark(#e3e5e9,#2b2f36);--soft:light-dark(#f4f5f7,#1b1e23);--red:light-dark(#d93a26,#ff6b57);--hl:light-dark(#ffe36e,#5e4f00);--ok:light-dark(#1d8549,#4cc283);--okbg:light-dark(#e5f5eb,#143222);--nobg:light-dark(#fdeae7,#3a1a16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,4.5vw,42px);font-weight:800}h3{font-size:20px;font-weight:700;margin-bottom:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+section{padding:48px 0;border-top:1px solid var(--line)}
+.ins{color:var(--mut);margin:6px 0 20px}.ins b{color:var(--ink)}
+mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:3px}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:11px 18px;min-height:44px;font-weight:600;cursor:pointer}.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding:36px 0 44px;border:0}
+.brand{font-family:Archivo;font-weight:800;font-stretch:120%;color:var(--red);font-size:18px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:center;margin-top:18px}
+.hero h1{font-size:clamp(40px,7vw,64px);font-weight:800}
+.hero p{color:var(--mut);max-width:44ch}
+.who{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.who input{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;font-size:16px;background:var(--bg);flex:1 1 200px}
+.big{background:var(--soft);border-radius:18px;padding:26px 24px;display:grid;gap:14px}
+.eq{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px 14px;align-items:baseline;font-family:Archivo;font-stretch:110%}
+.eq .l{font-weight:800;font-size:clamp(20px,3vw,28px)}
+.eq .r{font-size:clamp(17px,2.4vw,22px)}
+.eq small{display:block;font-family:Inter;font-size:13px;color:var(--mut);font-stretch:100%}
+.eq .arrow{color:var(--red)}
+.map{display:grid;gap:8px;margin-top:4px}
+.map a{display:grid;grid-template-columns:minmax(0,1fr) 90px 3em;gap:10px;align-items:center;color:inherit;text-decoration:none;font-size:15px;padding:6px 0;border-top:1px solid var(--line)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.map span:last-child{text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero"><div class="wrap">
+  <div class="brand">dinglish</div>
+  <div class="hgrid">
+    <div>
+      <h1>Linking words</h1>
+      <p>NMT practice: contrast, reason, result and purpose. Choose, rewrite, match, speak — and finish with translation.</p>
+      <div class="who"><input id="sname" placeholder="Your name" aria-label="Your name"></div>
+    </div>
+    <div class="big" aria-label="Key rule">
+      <div class="eq">
+        <span class="l">although</span><span class="r"><span class="arrow">→</span> <mark>she was tired</mark><small>+ clause (subject + verb)</small></span>
+        <span class="l">despite</span><span class="r"><span class="arrow">→</span> <mark>her tiredness</mark> / <mark>being tired</mark><small>+ noun / -ing</small></span>
+        <span class="l">because</span><span class="r"><span class="arrow">→</span> <mark>it snowed</mark><small>+ clause</small></span>
+        <span class="l">because of</span><span class="r"><span class="arrow">→</span> <mark>the snow</mark><small>+ noun</small></span>
+      </div>
+      <nav class="map" id="map"></nav>
+    </div>
+  </div>
+</div></header>
+
+<style>
+details.cheat{background:var(--soft);border-radius:14px;padding:4px 18px;margin-top:8px}
+details.cheat summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:6px 0 18px}
+.cgrid h4{margin:0 0 6px;font-family:Archivo;font-size:16px;color:var(--red)}
+.cgrid ul{margin:0;padding:0;list-style:none;font-size:15px}.cgrid li{padding:3px 0;border-bottom:1px solid var(--line)}
+</style>
+<div class="wrap">
+<details class="cheat"><summary>Словничок: linking words (відкрити)</summary>
+<div class="cgrid">
+ <div><h4>Contrast — протиставлення</h4><ul>
+  <li><b>but</b> — але</li><li><b>although / though</b> — хоча</li><li><b>even though</b> — навіть попри те, що</li><li><b>despite / in spite of</b> — незважаючи на</li><li><b>despite the fact that</b> — незважаючи на те, що</li><li><b>however</b> — однак, проте</li><li><b>nevertheless / nonetheless</b> — тим не менш</li><li><b>while</b> — тоді як; «хоча» на початку</li><li><b>whereas</b> — тоді як, у той час як</li><li><b>on the other hand</b> — з іншого боку</li><li><b>yet</b> — проте, але все ж</li></ul></div>
+ <div><h4>Reason — причина</h4><ul>
+  <li><b>because</b> — тому що, бо</li><li><b>as / since</b> — оскільки, так як</li><li><b>because of</b> — через (щось)</li><li><b>due to</b> — через, внаслідок</li><li><b>owing to</b> — через, завдяки (формальне)</li></ul>
+  <h4 style="margin-top:14px">Purpose — мета</h4><ul>
+  <li><b>so that</b> — щоб, для того щоб</li><li><b>to / in order to</b> — щоб, для того щоб</li></ul></div>
+ <div><h4>Result — результат</h4><ul>
+  <li><b>so</b> — тому, отже</li><li><b>therefore</b> — тому, отже (формальне)</li><li><b>as a result</b> — в результаті</li><li><b>consequently</b> — як наслідок</li><li><b>so… that</b> — настільки… що</li><li><b>such (a)… that</b> — такий… що</li></ul></div>
+</div></details>
+</div>
+
+<style>
+.speak{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.speak li{border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;font-size:17px}
+.speak li b{color:var(--red)}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--red);margin-bottom:6px}
+</style>
+<section id="warm"><div class="wrap">
+  <span class="tag">Warm-up · speaking</span>
+  <h2>Finish the sentence</h2>
+  <p class="ins"><b>Say each sentence out loud and finish it about yourself.</b> Then add one more detail. Try not to repeat your ideas.</p>
+  <ul class="speak">
+    <li>I like my school, <b>but</b>…</li>
+    <li><b>Although</b> I'm busy this week, …</li>
+    <li>I'm learning English <b>because</b>…</li>
+    <li>Last weekend I was <b>so</b> tired <b>that</b>…</li>
+    <li>I use my phone <b>to</b>…</li>
+    <li><b>Despite</b> …, I always…</li>
+  </ul>
+</div></section>
+
+<style>
+.theory{background:var(--soft);border-radius:18px;padding:22px 22px 10px;margin:22px 0 34px}
+.theory h3{margin-bottom:12px}
+.trow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,10em) minmax(0,1fr);gap:4px 16px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.trow b{font-weight:600}.trow em{color:var(--mut)}
+.traps{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0}
+.traps span{background:var(--nobg);color:var(--red);border-radius:8px;padding:4px 10px;font-size:14px;text-decoration:line-through;text-decoration-thickness:1.5px}
+@media(max-width:640px){.trow{grid-template-columns:minmax(0,1fr)}}
+.task{margin-top:40px}
+.mc{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:q}
+.mc li{counter-increment:q;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:2em minmax(0,1fr);gap:4px 6px}
+.mc li::before{content:counter(q);font-family:Archivo;font-weight:800;color:var(--mut)}
+.mc li.done{border-color:var(--ok)}
+.q{margin:0 0 10px;font-size:17px}
+.gap{display:inline-block;min-width:4.5em;border-bottom:2px solid var(--ink);text-align:center;font-weight:600;padding:0 4px}
+.done .gap{border-color:var(--ok);color:var(--ok)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;grid-column:2}
+.opt{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 14px;min-height:44px;cursor:pointer}
+.opt:hover{border-color:var(--ink)}
+.opt.no{background:var(--nobg);border-color:var(--red);color:var(--red);text-decoration:line-through}
+.opt.yes{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+.score{font-size:14px;color:var(--mut);margin-top:12px;font-variant-numeric:tabular-nums}
+.score b{color:var(--ink)}
+</style>
+<section id="p1"><div class="wrap">
+  <span class="tag">Part 1</span>
+  <h2>Contrast</h2>
+  <div class="theory">
+    <h3>Головне питання: що йде далі — речення чи іменник?</h3>
+    <div class="trow"><b>although / though / even though</b><em>+ речення</em><span>Although it was cold, we went out.</span></div>
+    <div class="trow"><b>despite / in spite of</b><em>+ іменник / -ing</em><span>Despite the cold… / Despite feeling cold…</span></div>
+    <div class="trow"><b>despite the fact that</b><em>+ речення</em><span>Despite the fact that it was cold, we went out.</span></div>
+    <div class="trow"><b>however / nevertheless / nonetheless / on the other hand</b><em>нове речення + кома</em><span>It was cold. However, we went out.</span></div>
+    <div class="trow"><b>but / yet</b><em>посередині</em><span>It was cold, but we went out. · It was cold, yet we went out.</span></div>
+    <div class="trow"><b>while / whereas</b><em>порівнюємо 2 факти</em><span>I love maths, whereas my sister hates it. While — ще й «хоча» на початку: While I like cats, I'd never have one.</span></div>
+    <div class="traps"><span>despite of the rain</span><span>in spite the rain</span><span>Although it rained, but…</span><span>However we went out</span><span>despite it was cold</span></div>
+  </div>
+
+  <div class="task"><h3>1 · Although or despite?</h3>
+  <p class="ins"><b>Choose the correct word.</b> Look at what comes next: a clause or a noun / -ing?</p>
+  <ol class="mc" data-t="t1"></ol><div class="score" data-s="t1"></div></div>
+
+  <div class="task"><h3>2 · Choose the linker</h3>
+  <p class="ins"><b>Choose the correct option.</b> Watch the punctuation — it's a clue.</p>
+  <ol class="mc" data-t="t2"></ol><div class="score" data-s="t2"></div></div>
+
+<style>
+.tr{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:q}
+.tr li{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;counter-increment:q}
+.tr .src{font-size:17px;margin:0 0 8px}.tr .src::before{content:counter(q) ". ";font-family:Archivo;font-weight:800;color:var(--mut)}
+.kw{font-family:Archivo;font-weight:800;font-stretch:115%;font-size:14px;border:1.5px solid var(--ink);border-radius:6px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.line{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:17px}
+.line input{flex:1 1 240px;border:0;border-bottom:2px solid var(--ink);background:transparent;padding:8px 2px;font-size:16px;min-height:44px}
+.tr li.ok{border-color:var(--ok)}.tr li.ok input{border-color:var(--ok);color:var(--ok)}
+.tr li.bad{border-color:var(--red)}
+.hint{font-size:14px;color:var(--mut);margin-top:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+</style>
+  <div class="task"><h3>3 · Rewrite with the key word</h3>
+  <p class="ins"><b>Complete the second sentence so that it means the same as the first.</b> Use the word in the box. Then press Check.</p>
+  <ol class="tr" id="t3"></ol>
+  <div class="row"><button class="btn" id="c3">Check</button><button class="btn ghost" id="s3">Show answers</button></div>
+  <div class="score" data-s="t3"></div></div>
+
+<style>
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.pairs li{background:var(--soft);border-radius:12px;padding:12px 14px;font-weight:600}
+.pairs li span{display:block;font-weight:400;color:var(--mut);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.chips span{border:1.5px solid var(--line);border-radius:20px;padding:3px 12px;font-size:14px}
+.timer{display:flex;align-items:center;gap:14px;margin-top:10px}
+.timer output{font-family:Archivo;font-weight:800;font-size:34px;font-variant-numeric:tabular-nums;min-width:3.2em}
+</style>
+  <div class="task"><span class="tag">Speaking</span><h3>Compare and contrast</h3>
+  <p class="ins"><b>Choose one pair and talk for 1 minute.</b> Use at least three linkers from Part 1.</p>
+  <ul class="pairs">
+    <li>Living in a city vs a village<span>noise, jobs, nature, transport</span></li>
+    <li>Online lessons vs classroom lessons<span>time, focus, friends, comfort</span></li>
+    <li>Studying alone vs with a tutor<span>price, motivation, mistakes</span></li>
+    <li>Summer holidays vs winter holidays<span>weather, activities, travel</span></li>
+  </ul>
+  <div class="chips"><span>whereas</span><span>while</span><span>on the other hand</span><span>although</span><span>despite</span><span>however</span><span>nevertheless</span><span>yet</span></div>
+  <div class="timer"><output id="tm">1:00</output><button class="btn" id="tb">Start</button></div>
+  </div>
+</div></section>
+
+<section id="p2"><div class="wrap">
+  <span class="tag">Part 2</span>
+  <h2>Reason, result, purpose</h2>
+  <div class="theory">
+    <h3>Причина · результат · мета</h3>
+    <div class="trow"><b>because / as / since</b><em>+ речення</em><span>As it was late, we took a taxi. As і since часто стоять на початку.</span></div>
+    <div class="trow"><b>because of / due to / owing to</b><em>+ іменник</em><span>The flight was delayed because of the fog. · The delay was due to the fog. Owing to — формальне.</span></div>
+    <div class="trow"><b>, so</b><em>+ речення, перед ним кома</em><span>I missed the bus, so I was late.</span></div>
+    <div class="trow"><b>Therefore, / As a result, / Consequently,</b><em>нове речення + кома</em><span>He didn't revise. Therefore, he failed.</span></div>
+    <div class="trow"><b>so + прикметник / прислівник + that</b><em>so easy, so fast, so many</em><span>The test was so easy that I finished early.</span></div>
+    <div class="trow"><b>such (a/an) + (прикм.) + іменник + that</b><em>such a day, such people</em><span>It was such a nice day that we ate outside.</span></div>
+    <div class="trow"><b>to / in order to</b><em>+ дієслово</em><span>I study every day (in order) to pass NMT.</span></div>
+    <div class="trow"><b>so that</b><em>+ речення (can / could / will / would)</em><span>I study every day so that I can pass NMT.</span></div>
+    <div class="traps"><span>because of he was ill</span><span>so a long trip</span><span>such boring</span><span>for to buy</span><span>so that to improve</span></div>
+  </div>
+
+  <div class="task"><h3>4 · Why did it happen?</h3>
+  <p class="ins"><b>Choose the correct option.</b> Clause or noun?</p>
+  <ol class="mc" data-t="t4"></ol><div class="score" data-s="t4"></div></div>
+
+  <div class="task"><h3>5 · So, such or such a?</h3>
+  <p class="ins"><b>Choose the correct option.</b> Look at the next word: adjective alone, or adjective + noun?</p>
+  <ol class="mc" data-t="t5"></ol><div class="score" data-s="t5"></div></div>
+
+<style>
+.match{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:q}
+.match li{counter-increment:q;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;font-size:17px}
+.match li::before{content:none}
+.match select{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);font-size:16px}
+.match li.ok{border-color:var(--ok)}.match li.bad{border-color:var(--red)}
+@media(max-width:640px){.match li{grid-template-columns:minmax(0,1fr)}}
+</style>
+  <div class="task"><h3>6 · Match the halves</h3>
+  <p class="ins"><b>Choose the best ending for each sentence.</b> Use every ending once. Check the punctuation and the meaning.</p>
+  <ol class="match" id="t6"></ol>
+  <div class="row"><button class="btn" id="c6">Check</button></div>
+  <div class="score" data-s="t6"></div></div>
+
+  <div class="task"><span class="tag">Speaking</span><h3>Reasons and results</h3>
+  <p class="ins"><b>Answer the questions.</b> In every answer give a reason, a result or a purpose.</p>
+  <ul class="speak">
+    <li>Why are you taking NMT? What do you need it <b>for</b>?</li>
+    <li>When were you late last time? What happened <b>as a result</b>?</li>
+    <li>What do you do <b>so that</b> you don't forget new words?</li>
+    <li>Describe a day that was <b>so</b> good — or <b>such a</b> bad day — <b>that</b> you still remember it.</li>
+    <li>What would you change at your school, and <b>why</b>?</li>
+  </ul></div>
+</div></section>
+
+<style>
+.nmt{border:1.5px solid var(--ink);border-radius:16px;padding:22px;font-size:17px;line-height:1.8}
+.nmt h4{font-family:Archivo;font-size:20px;margin:0 0 10px;text-align:center}
+.nmt p{margin:0 0 12px}
+.ng{display:inline-block;min-width:5.5em;border-bottom:2px solid var(--ink);text-align:center;font-weight:600;line-height:1.3}
+.ng small{color:var(--mut);font-weight:600;margin-right:4px}
+.ng.ok{color:var(--ok);border-color:var(--ok)}.ng.bad{color:var(--red);border-color:var(--red)}
+.ngrid{display:grid;gap:8px;margin-top:18px}
+.nrow{display:grid;grid-template-columns:2em repeat(4,minmax(0,1fr));gap:6px;align-items:center}
+.nrow>b{font-family:Archivo;font-weight:800}
+.nopt{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 8px;min-height:44px;cursor:pointer;text-align:left;font-size:15px}
+.nopt i{font-style:normal;font-weight:700;color:var(--mut);margin-right:4px}
+.nopt.sel{border-color:var(--ink);background:var(--soft);font-weight:600}
+.nopt.yes{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.nopt.no{border-color:var(--red);background:var(--nobg);color:var(--red)}
+@media(max-width:640px){.nrow{grid-template-columns:2em repeat(2,minmax(0,1fr))}.nrow>b{grid-row:span 2}}
+</style>
+<section id="mix"><div class="wrap">
+  <span class="tag">Mixed practice · NMT format</span>
+  <h2>Exam practice</h2>
+
+  <div class="task"><h3>7 · Read the text</h3>
+  <p class="ins"><b>Read the text below. For questions 1–10, choose the correct answer (A, B, C or D).</b> Then press Check.</p>
+  <div class="nmt" id="nmt"></div>
+  <div class="ngrid" id="ngrid"></div>
+  <div class="row"><button class="btn" id="c7">Check</button></div>
+  <div class="score" data-s="t7"></div></div>
+
+<style>
+.err{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:q}
+.err li{counter-increment:q;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.err .w{display:flex;flex-wrap:wrap;gap:4px;font-size:17px}
+.err .w::before{content:counter(q) ".";font-family:Archivo;font-weight:800;color:var(--mut);margin-right:6px;align-self:center}
+.tok{border:0;background:transparent;border-radius:6px;padding:6px 4px;min-height:40px;cursor:pointer}
+.tok:hover{background:var(--soft)}
+.tok.no{animation:sh .3s;background:var(--soft)}
+.tok.hit{color:var(--red);text-decoration:line-through;font-weight:600}
+@keyframes sh{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.fix{display:none;margin-top:6px;color:var(--ok);font-weight:600;font-size:15px}
+.err li.done{border-color:var(--ok)}.err li.done .fix{display:block}
+</style>
+  <div class="task"><h3>8 · Find the mistake</h3>
+  <p class="ins"><b>Each sentence has one mistake. Click on it.</b> The correct version will appear.</p>
+  <ol class="err" id="t8"></ol><div class="score" data-s="t8"></div></div>
+</div></section>
+
+<style>
+.trn{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:q}
+.trn li{counter-increment:q;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}
+.trn .ua{font-size:17px;margin:0 0 8px;font-weight:500}.trn .ua::before{content:counter(q) ". ";font-family:Archivo;font-weight:800;color:var(--mut)}
+.trn textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px;font-size:16px;min-height:52px;resize:vertical;background:var(--bg)}
+.trn .model{display:none;margin-top:8px;color:var(--ok);font-weight:600}
+.trn li.show .model{display:block}
+.trn .mb{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;padding:8px 0;min-height:40px;font-size:14px}
+</style>
+<section id="tr"><div class="wrap">
+  <span class="tag">Final task</span>
+  <h2>Translate into English</h2>
+  <p class="ins"><b>Translate the sentences. Use a linking word in each one.</b> Then compare with the model answer — other correct versions are possible.</p>
+  <ol class="trn" id="t9"></ol>
+</div></section>
+
+<style>
+.res{background:var(--ink);color:var(--bg);padding:48px 0 60px;border:0}
+.res h2{color:var(--bg)}
+.rgrid{display:grid;gap:8px;margin:22px 0}
+.rrow{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 4em;gap:12px;align-items:center;font-size:15px}
+.rrow .bar{background:color-mix(in srgb,var(--bg) 22%,transparent)}
+.rrow span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.total{font-family:Archivo;font-weight:800;font-size:clamp(44px,8vw,72px);line-height:1}
+.res .btn{background:var(--bg);color:var(--ink)}
+.res textarea{width:100%;min-height:160px;margin-top:12px;border-radius:10px;padding:10px;font-size:14px;display:none}
+.res .note{opacity:.75;font-size:14px;margin-top:10px}
+@media(max-width:560px){.rrow{grid-template-columns:minmax(0,1fr) 4em}.rrow .bar{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="res" id="res"><div class="wrap">
+  <h2>Your results</h2>
+  <div class="total" id="total">0%</div>
+  <div class="rgrid" id="rgrid"></div>
+  <div class="row"><button class="btn" id="copy">Copy results for teacher</button></div>
+  <textarea id="out" readonly aria-label="Results text"></textarea>
+  <p class="note" id="cnote">Copy your results and send them to your teacher in Telegram or Viber.</p>
+  <p class="note">dinglish</p>
+</div></section>
+
+<script>
+{
+const D={
+t1:[
+['___ the bad weather, the match wasn\'t cancelled.',['Although','Despite'],1],
+['___ she studied hard, she didn\'t pass the test.',['Although','Despite'],0],
+['___ being very tired, Max finished his project.',['Although','Despite'],1],
+['___ it was late, nobody wanted to go home.',['Although','Despite'],0],
+['___ the fact that the tickets were expensive, the concert was sold out.',['Although','Despite'],1],
+['___ he\'s only fifteen, he speaks three languages.',['Although','Despite'],0],
+['___ his injury, he played until the end of the match.',['Although','Despite'],1],
+['___ we left early, we missed the train.',['Although','Despite'],0]],
+t2:[
+['I wanted to go to the party. ___, I had to stay at home and study.',['However','Although','Despite'],0],
+['My brother is very sporty, ___ I prefer reading.',['whereas','despite','however'],0],
+['The test was really difficult, ___ most students passed it.',['yet','despite','however'],0],
+['___ his parents\' advice, he decided to study abroad.',['In spite of','Even though','Whereas'],0],
+['___ I\'ve read the book twice, I still don\'t understand the ending.',['Even though','Despite','However'],0],
+['Online learning is flexible. ___, it can be quite lonely.',['On the other hand','Whereas','Although'],0],
+['The hotel was cheap. ___, it was clean and comfortable.',['Nevertheless','Despite','Even though'],0],
+['___ some people love big cities, others find them stressful.',['While','Despite','However'],0]],
+t4:[
+['The flight was delayed ___ the fog.',['because','because of','so'],1],
+['___ it was a public holiday, all the shops were closed.',['As','Due to','Therefore'],0],
+['I couldn\'t sleep ___ my neighbours were having a party.',['because','because of','owing to'],0],
+['The school was closed ___ heavy snow.',['due to','since','so that'],0],
+['Many students failed the exam ___ a lack of preparation.',['as','because','owing to'],2],
+['___ you\'re already here, you can help me with this.',['Since','Because of','Due to'],0]],
+t5:[
+['The test was ___ easy that I finished in ten minutes.',['so','such','such a'],0],
+['It was ___ beautiful day that we had lunch outside.',['so','such','such a'],2],
+['They are ___ nice people that everyone likes them.',['so','such','such a'],1],
+['She speaks ___ fast that I can\'t understand her.',['so','such','such a'],0],
+['We had ___ bad weather that the trip was cancelled.',['so','such','such a'],1],
+['There were ___ many people that we couldn\'t get in.',['so','such','such a'],0],
+['He told ___ funny story that we couldn\'t stop laughing.',['so','such','such a'],2],
+['I was ___ tired that I fell asleep on the bus.',['so','such','such a'],0]],
+t3:[
+['Although it was raining, we went for a walk.','DESPITE','',', we went for a walk.',['despite the rain','despite it raining','despite the fact that it was raining','despite the fact it was raining','despite the rainy weather']],
+['She was nervous, but she gave a great speech.','ALTHOUGH','',', she gave a great speech.',['although she was nervous','although she felt nervous','although she was very nervous']],
+['In spite of being tired, she kept working.','EVEN THOUGH','',', she kept working.',['even though she was tired','even though she felt tired','even though she was very tired']],
+['My dad loves coffee. My mum prefers tea.','WHEREAS','My dad loves coffee,','.',['whereas my mum prefers tea','whereas my mom prefers tea','whereas mum prefers tea']],
+['We didn\'t have much time. Nevertheless, we visited all the museums.','ALTHOUGH','',', we visited all the museums.',['although we did not have much time','although we had little time','although we did not have a lot of time','although we had not got much time']],
+['Although the film was long, nobody got bored.','IN SPITE OF','',', nobody got bored.',['in spite of the film being long','in spite of the length of the film','in spite of the fact that the film was long','in spite of the fact the film was long','in spite of the long film','in spite of the film\'s length','in spite of its length']]],
+t6s:['I missed the bus,','She saved money for a year','The roads were icy.','Please speak louder','He didn\'t revise for the test.','We left home early'],
+t6e:['to avoid the traffic.','Therefore, he got a low mark.','so I was late for my first lesson.','so that everyone at the back can hear you.','in order to buy a new laptop.','As a result, there were several accidents.'],
+t6a:[2,4,5,3,1,0],
+nmtT:['My first volunteering experience',
+'Last summer I decided to volunteer at a local animal shelter. I wanted to do something useful {1} I had a lot of free time after my exams. {2} I had never worked with animals before, the staff trusted me from the very first day.',
+'The work wasn\'t easy. I had to get up at six every morning, and the dogs were often {3} excited that it was hard to keep them calm. {4}, I never thought about giving up.',
+'The shelter had very little money {5} a lack of support from the city. {6}, the volunteers decided to organise a charity fair {7} raise money for food and medicine. My best friend Olya, who loves baking, made cakes, {8} I designed posters and promoted the fair online. {9} the bad weather on Saturday, more than three hundred people came. It was {10} success that three dogs even found new homes that weekend!'],
+nmt:[[['because of','because','although','in order to'],1],[['Despite','Even though','However','Because of'],1],[['such','so','such a','too'],1],[['Although','Despite','Nevertheless','Whereas'],2],[['because','due to','so that','as'],1],[['As a result','Whereas','Although','Because of'],0],[['so that','for','to','because'],2],[['while','despite','because of','owing to'],0],[['Although','In spite of','However','Because'],1],[['so','such','such a','so much'],2]],
+t8:[
+[['Despite','of','the','noise,','I','managed','to','sleep.'],1,'Despite the noise… / In spite of the noise…'],
+[['We','stayed','at','home','because of','it','was','raining.'],4,'…because it was raining.'],
+[['It','was','so','a','long','journey','that','we','were','exhausted.'],2,'It was such a long journey that…'],
+[['I\'m','saving','money','for','to','buy','a','new','bike.'],3,'…to buy / in order to buy a new bike.'],
+[['Although','he','was','tired,','but','he','kept','working.'],4,'Although he was tired, he kept working. (no “but”)'],
+[['She','practises','every','day','so that','to','improve','her','English.'],4,'…every day (in order) to improve her English.'],
+[['It','was','cold.','However','we','went','swimming.'],3,'It was cold. However, we went swimming. (comma!)'],
+[['The','film','was','such','boring','that','we','left','early.'],3,'The film was so boring that…']],
+t9:[
+['Хоча я втомився, я закінчив домашнє завдання.','Although I was tired, I finished my homework.'],
+['Незважаючи на дощ, ми пішли на пляж.','Despite / In spite of the rain, we went to the beach.'],
+['Мій брат любить футбол, тоді як я віддаю перевагу тенісу.','My brother loves football, whereas / while I prefer tennis.'],
+['Урок скасували через хворобу вчителя.','The lesson was cancelled because of / due to the teacher\'s illness.'],
+['Оскільки було пізно, ми викликали таксі.','As / Since it was late, we called a taxi.'],
+['Я встаю рано, щоб встигнути на автобус.','I get up early (in order) to catch the bus.'],
+['Говори повільніше, щоб я міг тебе зрозуміти.','Speak more slowly so that I can understand you.'],
+['Фільм був настільки цікавий, що ми подивилися його двічі.','The film was so interesting that we watched it twice.'],
+['Це був такий складний тест, що ніхто не отримав максимальний бал.','It was such a difficult test that nobody got full marks.'],
+['Він не готувався до іспиту. Тим не менш, він його склав.','He didn\'t prepare for the exam. Nevertheless, he passed it.'],
+['Квитки були дорогими. Як наслідок, на концерт прийшло мало людей.','The tickets were expensive. As a result / Consequently, few people came to the concert.'],
+['Незважаючи на те, що він живе поруч, він завжди запізнюється.','Despite the fact that / Although he lives nearby, he is always late.']]
+};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const S={mc:{},t3:[],t6:0,t7:null,t8:{}};
+const KEY='dinglish-linkers-v1';let saved={};
+try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{const o={name:$('#sname').value,t3:$$('#t3 input').map(i=>i.value),t9:$$('#t9 textarea').map(t=>t.value)};localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+
+/* multiple choice */
+['t1','t2','t4','t5'].forEach(t=>{
+  S.mc[t]=D[t].map(()=>({tries:0,done:false,first:false}));
+  $(`.mc[data-t=${t}]`).innerHTML=D[t].map(([q,o],i)=>`<li data-i="${i}"><div><p class="q">${q.replace('___','<span class="gap">&nbsp;</span>')}</p><div class="opts">${o.map((x,j)=>`<button class="opt" data-j="${j}">${x}</button>`).join('')}</div></div></li>`).join('');
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.opt');if(!b)return;
+  const li=b.closest('li'),t=li.parentElement.dataset.t,i=+li.dataset.i,st=S.mc[t][i];
+  if(st.done)return;st.tries++;
+  if(+b.dataset.j===D[t][i][2]){st.done=true;st.first=st.tries===1;b.classList.add('yes');li.classList.add('done');li.querySelector('.gap').textContent=b.textContent}
+  else b.classList.add('no');
+  upd();
+});
+
+/* transformations */
+const CON={"didn't":"did not","don't":"do not","doesn't":"does not","wasn't":"was not","weren't":"were not","hadn't":"had not","he's":"he is","she's":"she is","it's":"it is","i'm":"i am","we're":"we are","they're":"they are"};
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/[a-z]+'[a-z]+/g,m=>CON[m]||m).replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim();
+$('#t3').innerHTML=D.t3.map(([src,k,pre,post],i)=>`<li><p class="src">${src}<span class="kw">${k}</span></p><div class="line">${pre?`<span>${pre}</span>`:''}<input data-i="${i}" autocomplete="off" spellcheck="false" aria-label="Answer ${i+1}"><span>${post}</span></div><div class="hint"></div></li>`).join('');
+S.t3=D.t3.map(()=>false);
+const c3=()=>{$$('#t3 input').forEach((inp,i)=>{const li=inp.closest('li'),v=norm(inp.value),ok=!!v&&D.t3[i][4].map(norm).includes(v);S.t3[i]=ok;li.classList.toggle('ok',ok);li.classList.toggle('bad',!ok&&!!v)});upd()};
+$('#c3').onclick=c3;
+$('#s3').onclick=()=>{$$('#t3 .hint').forEach((h,i)=>{h.textContent='Model: '+D.t3[i][4][0].replace(/^./,c=>c.toUpperCase())+(D.t3[i][4].length>1?' · also: '+D.t3[i][4].slice(1,3).join(' / '):'')})};
+$('#t3').addEventListener('keydown',e=>{if(e.key==='Enter')c3()});
+
+/* timer */
+let tid=null;
+$('#tb').onclick=()=>{let s=60;clearInterval(tid);$('#tb').textContent='Restart';const f=()=>{$('#tm').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};f();tid=setInterval(()=>{s--;f();if(s<=0){clearInterval(tid);$('#tm').textContent='Time!';$('#tb').textContent='Start'}},1000)};
+
+/* match */
+const L='ABCDEF';
+$('#t6').innerHTML=D.t6s.map((s,i)=>`<li><span>${i+1}. ${s}</span><select data-i="${i}" aria-label="Ending for ${i+1}"><option value="">— choose —</option>${D.t6e.map((x,j)=>`<option value="${j}">${L[j]}. ${x}</option>`).join('')}</select></li>`).join('');
+$('#c6').onclick=()=>{let n=0;$$('#t6 select').forEach((sel,i)=>{const ok=sel.value!==''&&+sel.value===D.t6a[i];if(ok)n++;sel.closest('li').classList.toggle('ok',ok);sel.closest('li').classList.toggle('bad',!ok)});S.t6=n;S.t6c=true;upd()};
+
+/* NMT text */
+const sel7=D.nmt.map(()=>null);
+$('#nmt').innerHTML=`<h4>${D.nmtT[0]}</h4>`+D.nmtT.slice(1).map(p=>`<p>${p.replace(/\{(\d+)\}/g,(m,n)=>`<span class="ng" id="g${n}"><small>${n}</small>&nbsp;</span>`)}</p>`).join('');
+$('#ngrid').innerHTML=D.nmt.map(([o],i)=>`<div class="nrow" data-n="${i}"><b>${i+1}</b>${o.map((x,j)=>`<button class="nopt" data-j="${j}"><i>${'ABCD'[j]}</i>${x}</button>`).join('')}</div>`).join('');
+$('#ngrid').addEventListener('click',e=>{const b=e.target.closest('.nopt');if(!b||S.t7!==null)return;const r=b.parentElement,n=+r.dataset.n;sel7[n]=+b.dataset.j;r.querySelectorAll('.nopt').forEach(x=>x.classList.toggle('sel',x===b));const g=$('#g'+(n+1));g.innerHTML=`<small>${n+1}</small>`;g.append(D.nmt[n][0][sel7[n]]);upd()});
+$('#c7').onclick=()=>{if(S.t7!==null)return;let n=0;D.nmt.forEach(([o,a],i)=>{const r=$(`.nrow[data-n="${i}"]`),ok=sel7[i]===a;if(ok)n++;r.querySelectorAll('.nopt')[a].classList.add('yes');if(sel7[i]!==null&&!ok)r.querySelectorAll('.nopt')[sel7[i]].classList.add('no');const g=$('#g'+(i+1));g.classList.add(ok?'ok':'bad');if(!ok){g.innerHTML=`<small>${i+1}</small>`;g.append(o[a])}});S.t7=n;$('#c7').disabled=true;$('#c7').textContent='Checked';upd()};
+
+/* errors */
+$('#t8').innerHTML=D.t8.map(([w],i)=>`<li data-i="${i}"><div class="w">${w.map((x,j)=>`<button class="tok" data-j="${j}">${x}</button>`).join('')}</div><div class="fix">✓ ${D.t8[i][2]}</div></li>`).join('');
+D.t8.forEach((x,i)=>S.t8[i]={tries:0,done:false,first:false});
+$('#t8').addEventListener('click',e=>{const b=e.target.closest('.tok');if(!b)return;const li=b.closest('li'),i=+li.dataset.i,st=S.t8[i];if(st.done)return;st.tries++;if(+b.dataset.j===D.t8[i][1]){st.done=true;st.first=st.tries===1;b.classList.add('hit');li.classList.add('done')}else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}upd()});
+
+/* translation */
+$('#t9').innerHTML=D.t9.map(([ua,en],i)=>`<li><p class="ua">${ua}</p><textarea data-i="${i}" rows="2" spellcheck="false" aria-label="Translation ${i+1}"></textarea><button class="mb">Show model answer</button><div class="model">${en}</div></li>`).join('');
+$('#t9').addEventListener('click',e=>{const b=e.target.closest('.mb');if(!b)return;const li=b.closest('li');li.classList.toggle('show');b.textContent=li.classList.contains('show')?'Hide model answer':'Show model answer'});
+
+/* restore */
+if(saved.name)$('#sname').value=saved.name;
+(saved.t3||[]).forEach((v,i)=>{const x=$$('#t3 input')[i];if(x)x.value=v});
+(saved.t9||[]).forEach((v,i)=>{const x=$$('#t9 textarea')[i];if(x)x.value=v});
+document.addEventListener('input',()=>{save();upd()});
+
+/* scores */
+const TK=[['t1','1 · Although / despite',()=>D.t1.length],['t2','2 · Contrast linkers',()=>D.t2.length],['t3','3 · Key word rewrite',()=>D.t3.length],['t4','4 · Reason',()=>D.t4.length],['t5','5 · So / such',()=>D.t5.length],['t6','6 · Match the halves',()=>6],['t7','7 · NMT text',()=>10],['t8','8 · Find the mistake',()=>D.t8.length]];
+const got=t=>t==='t3'?S.t3.filter(Boolean).length:t==='t6'?S.t6:t==='t7'?(S.t7||0):t==='t8'?Object.values(S.t8).filter(x=>x.first).length:S.mc[t].filter(x=>x.first).length;
+const done=t=>t==='t3'?$$('#t3 input').filter(i=>i.value.trim()).length:t==='t6'?$$('#t6 select').filter(s=>s.value!=='').length:t==='t7'?sel7.filter(x=>x!==null).length:t==='t8'?Object.values(S.t8).filter(x=>x.done).length:S.mc[t].filter(x=>x.done).length;
+const PARTS=[['Part 1 · Contrast','#p1',['t1','t2','t3']],['Part 2 · Reason, result, purpose','#p2',['t4','t5','t6']],['Exam practice','#mix',['t7','t8']],['Translation','#tr',['t9']]];
+const tot=t=>t==='t9'?D.t9.length:TK.find(x=>x[0]===t)[2]();
+const dn=t=>t==='t9'?$$('#t9 textarea').filter(x=>x.value.trim()).length:done(t);
+function upd(){
+  $('#map').innerHTML=PARTS.map(([n,h,ts])=>{const a=ts.reduce((s,t)=>s+dn(t),0),b=ts.reduce((s,t)=>s+tot(t),0),p=Math.round(a/b*100);return `<a href="${h}"><span>${n}</span><span class="bar"><i style="width:${p}%"></i></span><span>${p}%</span></a>`}).join('');
+  let G=0,T=0;
+  $('#rgrid').innerHTML=TK.map(([t,n,f])=>{const g=got(t),m=f();G+=g;T+=m;return `<div class="rrow"><span>${n}</span><span class="bar"><i style="width:${g/m*100}%"></i></span><span>${g}/${m}</span></div>`}).join('');
+  $('#total').textContent=Math.round(G/T*100)+'%';
+  TK.forEach(([t,,f])=>{const el=$(`[data-s=${t}]`);if(el)el.innerHTML=`Score: <b>${got(t)}/${f()}</b>`+(t==='t3'||t==='t6'||t==='t7'?'':' · first try counts')});
+  return [G,T];
+}
+upd();
+
+/* copy */
+$('#copy').onclick=async()=>{
+  const [G,T]=upd(),nm=$('#sname').value.trim()||'Student',d=new Date();
+  const txt=`Linking words — NMT practice (dinglish)\n${nm} · ${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}\nTotal: ${G}/${T} (${Math.round(G/T*100)}%)\n\n`+TK.map(([t,n,f])=>`${n}: ${got(t)}/${f()}`).join('\n')+'\n\nTranslation:\n'+D.t9.map(([ua],i)=>`${i+1}. ${ua}\n   → ${$$('#t9 textarea')[i].value.trim()||'—'}`).join('\n');
+  const out=$('#out');out.value=txt;
+  try{await navigator.clipboard.writeText(txt);$('#cnote').textContent='Copied! Paste it into your chat with the teacher.'}
+  catch(e){out.style.display='block';out.select();$('#cnote').textContent='Copy the text below and send it to your teacher.'}
+};
+}
+</script>
+</body>
+</html>
